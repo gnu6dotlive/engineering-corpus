@@ -1,0 +1,13 @@
+stages: [qualify]
+
+qualify:
+  stage: qualify
+  image: python:3.14-slim
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git
+    - python3 -m pip install --quiet -r requirements.txt
+  script:
+    - python3 scripts/build.py
+    - python3 scripts/check.py
+    - python3 scripts/test_checks.py
+    - python3 scripts/test_labs.py
