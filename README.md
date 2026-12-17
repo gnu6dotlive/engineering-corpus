@@ -110,7 +110,7 @@ MIT for the original content and software in this repository (see [LICENSE](LICE
 
 ## CORPUS-01 study edition
 
-Eleven proposed methods (EC-M01–11), four executable fictional labs (EC-L01–04),
+Eleven proposed methods (EC-M01–11), six executable fictional labs (EC-L01–06),
 FR/EN governance and source references. All methods remain draft; see the
 [editorial review](reviews/CORPUS-01-editorial.md) and [publication handoff](reviews/CORPUS-01-publication.md).
 The current edition is built into [`dist/`](dist/). The hub indexes SDKs, APIs, Guides and Releases as future areas only until public, versioned sources are qualified.

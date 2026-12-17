@@ -83,7 +83,7 @@ def rail(locale,active):
     labs=[]
     for i,slug in enumerate(CATALOG['labs']):
         meta,_=unpack(DOCS/locale/'labs'/f'{slug}.md')
-        labs.append(link(f'{base}labs/{slug}.html','ABCD'[i],meta['title']))
+        labs.append(link(f'{base}labs/{slug}.html',chr(65+i),meta['title']))
     studies=[]
     for slug in STUDIES:
         meta,_=unpack(DOCS/locale/'studies'/f'{slug}.md')
@@ -165,7 +165,7 @@ def corpus_ledger(locale):
     labs=[]
     for i,slug in enumerate(CATALOG['labs']):
         m,_=unpack(DOCS/locale/'labs'/f'{slug}.md')
-        labs.append(f'<li class="g6-ledger__row"><div class="g6-ledger__item"><span class="g6-ledger__rail" aria-hidden="true"></span><span class="g6-ledger__index">{"ABCD"[i]}</span>'
+        labs.append(f'<li class="g6-ledger__row"><div class="g6-ledger__item"><span class="g6-ledger__rail" aria-hidden="true"></span><span class="g6-ledger__index">{chr(65+i)}</span>'
                     f'<div class="g6-ledger__main"><span class="g6-ledger__title"><a href="/{locale}/labs/{slug}.html">{escape(m["title"])}</a></span><span class="g6-ledger__desc">{escape(m["method_id"])}</span></div>'
                     f'<span class="g6-ledger__meta"><span class="g6-num">{m["duration"]} min</span></span><span class="g6-ledger__arrow" aria-hidden="true">→</span></div></li>')
     head=lambda t,n: f'<div class="g6-section__head"><div><span class="g6-label">{n}</span><h2>{t}</h2></div></div>'

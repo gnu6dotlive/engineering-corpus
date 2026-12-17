@@ -61,7 +61,9 @@
     "01-change",
     "02-api",
     "03-workspace",
-    "04-publication"
+    "04-publication",
+    "05-bilingual",
+    "06-decision"
   ],
   "statuses": [
     "draft",
