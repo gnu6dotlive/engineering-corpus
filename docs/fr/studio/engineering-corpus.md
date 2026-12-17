@@ -1,0 +1,39 @@
+---
+id: engineering-corpus
+title: engineering-corpus — corpus méthodologique
+status: draft
+category: studio
+---
+# engineering-corpus — corpus méthodologique
+
+**Rôle.** Corpus public **gnu.in.labs** « Méthodologie ouverte · Hygiène de la pensée · Local-first · Preuves reproductibles · FR/EN » : mandats, frontières d'autorité, architecture, tranches, vérification, évidence reproductible, documentation, discipline de release.
+
+| | |
+|---|---|
+| **Dépôt public** | <https://github.com/tension-atoi/engineering-corpus> |
+| **Hub de documentation** | <https://docs.gnu6.live> |
+| **Statut éditorial** | `DRAFT / ADOPTION_PENDING` |
+| **Contrat** | `README.md`, `METHOD.md`, `CONTRIBUTING.md`, `justfile`, `docs/contracts/`, `docs/catalog.json` |
+
+## Périmètre
+
+Le corpus est un projet d'étude public et inspectable ; son premier curriculum couvre le génie
+logiciel collaboratif, avec exemples fictifs. Le hub de documentation `docs.gnu6.live` expose le
+corpus indépendamment versionné (français à la racine, anglais sous `/en/`), avec progression
+d'étude locale au navigateur. Le corpus n'est pas un standard adopté ni une certification ; la
+direction produit au-delà de l'ingénierie est une intention, pas un contenu livré.
+
+Gates : `just build`, `just check`, `just verify`, `just check-negative`, `just labs` ; recherches,
+revues et expériences versionnées dans `research/`, `reviews/`, `evidence/`, `experiments/` ;
+export PDF dans `exports/` ; déploiement dans `deployment/` et `DEPLOYMENT.md`.
+
+## Documentation
+
+- `README.md`, `METHOD.md`, `CONTRIBUTING.md`
+- `docs/` (contrats, expériences, diagrammes, preuves)
+- `research/`, `reviews/`, `evidence/`, `exports/`, `deployment/`, `ops/federation/`
+
+## Voir aussi
+
+- [gnu6.live — le site public](gnu6-live-site.html)
+- [prologue — vulgarisation des dépôts](prologue.html)

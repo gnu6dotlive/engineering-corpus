@@ -1,0 +1,39 @@
+---
+id: in-gnu6-moteur
+title: in.gnu6 — scene engine
+status: draft
+category: studio
+---
+# in.gnu6 — scene engine
+
+**Role.** **Headless** scene, space and topology engine: "one scene, several projections, one semantic authority".
+
+| | |
+|---|---|
+| **Public repository** | <https://github.com/gnu6dotlive/in.gnu6> |
+| **Status** | Research — `2026.10.0-research` |
+| **Contract** | `contracts/TRONC_COMMUN.md`, `CONTRACT.md`, `QUESTLOG.md` |
+
+## Scope
+
+The TypeScript core maintains shared scene, relations, hierarchies, coordinates, constraints,
+deterministic time, dynamics and reproducible observations. Renderers observe and project;
+products keep their business intentions. MQ-00→MQ-15 core ratified for the documented mandate;
+PixiJS/WebGL browser renderer of reference; native Vulkan under research (GPU-05, partial local
+evidence).
+
+Gates: `npm run check` (format, lint, typecheck, tests), `npm run test:browser`,
+`npm run test:performance`.
+
+Open points: **CP03 HYBRID-60 OPEN** (input-to-photon latency, audit, gates not closed); no stable
+public API and no npm publication.
+
+## Documentation
+
+- `README.md`, `AGENTS.md`, `CONTRACT.md`, `QUESTLOG.md`
+- `contracts/TRONC_COMMUN.md`, `docs/`, `docs/evidence/`, `experiments/`
+
+## See also
+
+- [gnosix — desktop shell](gnosix.html)
+- [blob.in — native Wayland surface](blob-in.html)

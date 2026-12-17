@@ -31,6 +31,7 @@ SOURCE_REGISTRY=json.loads((DOCS/'source-registry.json').read_text('utf-8'))
 ECOSYSTEM=json.loads((DOCS/'ecosystem.json').read_text('utf-8'))
 GUIDE_REGISTRY=json.loads((DOCS/'guide-registry.json').read_text('utf-8'))
 RELEASE_REGISTRY=json.loads((DOCS/'release-registry.json').read_text('utf-8'))
+STUDIO=json.loads((DOCS/'studio-registry.json').read_text('utf-8'))
 EXPERIMENTS=json.loads((DOCS/'experiments'/'registry.json').read_text('utf-8'))
 CHALLENGES=json.loads((DOCS/'challenges'/'registry.json').read_text('utf-8'))
 CORPUS_NAME=CATALOG['product']['name']
@@ -380,6 +381,67 @@ def ecosystem_page(locale):
           +f'<section class="g6-notice"><span class="g6-label">Sources <span aria-hidden="true">/</span> {"Autorité" if fr else "Authority"}</span><p>{escape(caveat)} <a href="/ecosystem/catalog.json">{"Catalogue source" if fr else "Source catalog"} ↗</a></p></section>')
     index_page(DIST,locale,f'/{locale}/ecosystem.html',title=f'{title} · gnu.in.labs',description=intro,section='ecosystem',body=body,edition=EDITION)
 
+def plain_summary(body):
+    lines=[]
+    started=False
+    for line in body.splitlines():
+        if line.startswith('# '):
+            continue
+        if not started:
+            if not line.strip():
+                continue
+            if line.startswith(('## ','|')):
+                break
+            started=True
+            lines.append(line.strip())
+            continue
+        if not line.strip() or line.startswith(('## ','|')):
+            break
+        lines.append(line.strip())
+    text=' '.join(lines)
+    text=re.sub(r'\*\*(.+?)\*\*',r'\1',text)
+    text=re.sub(r'`([^`]+)`',r'\1',text)
+    text=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',text)
+    text=re.sub(r'<(https?://[^>]+)>',r'\1',text)
+    text=re.sub(r'\s+',' ',text).strip()
+    return text
+
+
+def studio_pages(locale):
+    """Public studio project sheets; static, bilingual, provenance-first."""
+    fr=locale=='fr'
+    title='Fiches studio' if fr else 'Studio sheets'
+    intro=('Fiches publiques des projets du studio, exportées de la documentation interne puis relues pour publication. Chaque fiche cite son dépôt public et sa licence lorsqu’elle est déclarée.' if fr else
+           'Public project sheets from the studio, exported from the internal documentation and reviewed for publication. Each sheet cites its public repository and its license when declared.')
+    proof_label='Source qualifiée' if fr else 'Qualified source'
+    rows=[]
+    for i,doc in enumerate(STUDIO['documents'],1):
+        meta,body=unpack(DOCS/locale/'studio'/f"{doc['slug']}.md")
+        rows.append(ledger_row(i,meta['title'],f'/{locale}/studio/{doc["slug"]}.html',escape(plain_summary(body)),'stable',proof_label))
+    notice=('Fiches en édition de travail, dérivées de la documentation interne du studio ; les dépôts publics font foi en cas de divergence.' if fr else
+            'Draft-edition sheets derived from the studio internal documentation; public repositories prevail in case of divergence.')
+    index_body=(registry_hero(locale,'Studio / Fiches',title,intro,('Fiches',f'{len(STUDIO["documents"]):02d}'))
+                +f'<section class="g6-section" aria-label="{escape(title)}"><ol class="g6-ledger g6-enter">{"".join(rows)}</ol></section>'
+                +f'<section class="g6-notice"><span class="g6-label">{"Édition" if fr else "Edition"} <span aria-hidden="true">/</span> {escape(STUDIO["edition"])}</span><p>{escape(notice)} <a href="/registry/studio-catalog.json">{"Registre machine" if fr else "Machine-readable registry"} ↗</a></p></section>')
+    index_page(DIST,locale,f'/{locale}/studio/index.html',title=f'{title} · gnu.in.labs',description=intro,section='studio',body=index_body,edition=EDITION)
+    for doc in STUDIO['documents']:
+        meta,body=unpack(DOCS/locale/'studio'/f"{doc['slug']}.md")
+        rendered=render_markdown(body)
+        rendered=re.sub(r'^<h1[^>]*>.*?</h1>\s*','',rendered,count=1)
+        license_=doc['license'] or ('non déclarée' if fr else 'not declared')
+        if doc['repository']:
+            repo_link=f'<a href="{escape(doc["repository"],quote=True)}" rel="noopener noreferrer">{escape(doc["repository"].removeprefix("https://"))} ↗</a>'
+        else:
+            repo_link='Dépôt privé, pas de dépôt public' if fr else 'Private repository, no public repository'
+        prov=(f'<section class="g6-notice"><span class="g6-label">Source <span aria-hidden="true">/</span> Provenance</span><div>'
+              f'<p>{"Fiche publique" if fr else "Public sheet"} · {escape(doc["proof"])} · {escape(license_)} · {escape(STUDIO["edition"])}</p>'
+              f'<p>{repo_link} · <a href="/registry/studio-catalog.json">{"Registre machine" if fr else "Machine-readable registry"} ↗</a></p></div></section>')
+        lede=(f'Fiche projet publique · édition {STUDIO["edition"]} · preuve {doc["proof"]}' if fr else f'Public project sheet · edition {STUDIO["edition"]} · evidence {doc["proof"]}')
+        sheet=(registry_hero(locale,'Studio / Fiche',meta['title'],lede)
+               +f'<div class="g6-section"><article class="g6-prose">{rendered}</article></div>'+prov)
+        index_page(DIST,locale,f'/{locale}/studio/{doc["slug"]}.html',title=f'{meta["title"]} · gnu.in.labs',description=plain_summary(body),section='studio',body=sheet,edition=EDITION)
+
+
 def build():
     if DIST.exists(): rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -389,6 +451,7 @@ def build():
     copy2(DOCS/'source-registry.json', DIST/'registry'/'source-catalog.json')
     copy2(DOCS/'guide-registry.json', DIST/'registry'/'guide-catalog.json')
     copy2(DOCS/'release-registry.json', DIST/'registry'/'release-catalog.json')
+    copy2(DOCS/'studio-registry.json', DIST/'registry'/'studio-catalog.json')
     (DIST/'evidence').mkdir(parents=True,exist_ok=True)
     copy2(DOCS/'evidence'/'cuda-05d-public-results.json', DIST/'evidence'/'cuda-05d-public-results.json')
     copy2(DOCS/'evidence'/'cuda-05d-manifest.json', DIST/'evidence'/'cuda-05d-manifest.json')
@@ -428,6 +491,7 @@ def build():
         source_inventory_page(locale,'api')
         guides_pages(locale)
         releases_page(locale)
+        studio_pages(locale)
         study_meta,study_body=unpack(DOCS/locale/'studies'/'cuda-05d.md')
         shell(locale,study_meta['title'],render_markdown(study_body),f'/{locale}/studies/cuda-05d.html',status=study_meta['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
         study_meta_e,study_body_e=unpack(DOCS/locale/'studies'/'cuda-05e.md')
