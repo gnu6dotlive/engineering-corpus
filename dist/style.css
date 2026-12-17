@@ -94,3 +94,84 @@
 .g6-site--docs .g6-sysnav a[aria-current="true"]::after {
   background: var(--g6-identity-live);
 }
+
+/* Entry points on the hub: three concrete doors into the corpus, the studio and the evidence. */
+.g6-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--g6-rule);
+  border: 1px solid var(--g6-rule);
+}
+.g6-path {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.25rem;
+  background: var(--g6-surface-1);
+  text-decoration: none;
+  color: var(--g6-text);
+}
+.g6-path:hover,
+.g6-path:focus-visible {
+  background: var(--g6-selected-bg);
+}
+.g6-path p {
+  margin: 0;
+  color: var(--g6-text-2);
+  font-size: var(--g6-text-sm);
+}
+.g6-path .g6-action__arrow {
+  color: var(--g6-identity-labs);
+}
+@media (max-width: 760px) {
+  .g6-paths {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Previous / next pager at the foot of ordered series. */
+.g6-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--g6-rule-strong);
+}
+.g6-pager__link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--g6-rule);
+  text-decoration: none;
+  color: var(--g6-text);
+}
+.g6-pager__link:hover,
+.g6-pager__link:focus-visible {
+  border-color: var(--g6-identity-labs);
+  background: var(--g6-selected-bg);
+}
+.g6-pager__link strong {
+  font-weight: var(--g6-weight-bold);
+  line-height: 1.3;
+}
+.g6-pager__link--next {
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .g6-pager {
+    grid-template-columns: 1fr;
+  }
+  .g6-pager__link--next {
+    text-align: left;
+  }
+}
+
+/* Compact display headings inside the reading layout (long project titles). */
+.g6-doc__body .g6-display {
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.5rem);
+}
+.g6-doc__body .g6-hero--compact {
+  padding-bottom: 0.5rem;
+}

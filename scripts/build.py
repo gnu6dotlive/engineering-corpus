@@ -3,7 +3,7 @@
 Only writes under dist/. Does not read any external workspace.
 """
 from __future__ import annotations
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from shutil import copy2, copytree, rmtree
 import json
@@ -111,7 +111,59 @@ def rail(locale,active):
             f'<p data-storage-status role="status"></p><p>{"Sans compte, sans télémétrie." if locale=="fr" else "No account, no telemetry."}</p></div>')
 
 
-def shell(locale, title, inner, path, page_id='',mins=None,status='draft',section='corpus',kicker=None):
+def pager(locale, prev, nxt):
+    """Previous/next navigation for ordered series (chapters, labs, sheets, studies)."""
+    if not prev and not nxt:
+        return ''
+    en = locale == 'en'
+    parts = []
+    if prev:
+        href, title = prev
+        parts.append(f'<a class="g6-pager__link g6-pager__link--prev" href="{escape(href, quote=True)}" rel="prev">'
+                     f'<span class="g6-label">{"Précédent" if not en else "Previous"}</span><strong>{escape(title)}</strong></a>')
+    else:
+        parts.append('<span></span>')
+    if nxt:
+        href, title = nxt
+        parts.append(f'<a class="g6-pager__link g6-pager__link--next" href="{escape(href, quote=True)}" rel="next">'
+                     f'<span class="g6-label">{"Suivant" if not en else "Next"}</span><strong>{escape(title)}</strong></a>')
+    return (f'<nav class="g6-pager" aria-label="{"Pages précédente et suivante" if not en else "Previous and next pages"}">'
+            + ''.join(parts) + '</nav>')
+
+
+def pager_for(locale, entries, current):
+    index = next((i for i, (href, _title) in enumerate(entries) if href == current), None)
+    if index is None:
+        return ''
+    prev = entries[index - 1] if index > 0 else None
+    nxt = entries[index + 1] if index + 1 < len(entries) else None
+    return pager(locale, prev, nxt)
+
+
+def studio_rail(locale, active):
+    """Studio sheet rail: index, all sheets, and the same local filter as the corpus rail."""
+    base = f'/{locale}/studio/'
+    fr = locale == 'fr'
+    searchlabel = 'Filtrer les fiches' if fr else 'Filter the sheets'
+    def link(path, no, title, extra=''):
+        cur = ' aria-current="page"' if path == active else ''
+        return (f'<a href="{path}" data-search="{escape((title + " " + extra).lower(), quote=True)}"{cur}>'
+                f'<span class="g6-rail__no">{no}</span><span>{escape(title)}</span></a>')
+    items = []
+    for i, doc in enumerate(STUDIO['documents'], 1):
+        meta, _ = unpack(DOCS / locale / 'studio' / f"{doc['slug']}.md")
+        items.append(link(f'{base}{doc["slug"]}.html', f'{i:02d}', meta['title'], doc.get('license') or ''))
+    home = link(f'{base}index.html', '◦', 'Index des fiches' if fr else 'Sheets index')
+    group = lambda title, rows: f'<h2>{title} <span>{len(rows):02d}</span></h2>' + ''.join(rows)
+    return (f'<div class="g6-rail__head"><span class="g6-label">Studio <span aria-hidden="true">/</span> {escape(STUDIO["edition"])}</span>'
+            f'<button id="closeSidebar" class="g6-action g6-action--quiet g6-rail__close" type="button">{"Fermer" if fr else "Close"}</button></div>'
+            f'<label class="g6-visually-hidden" for="chapterSearch">{searchlabel}</label><input id="chapterSearch" class="g6-rail__filter" type="search" placeholder="{searchlabel}…" autocomplete="off">'
+            f'<p class="g6-rail__status" data-search-status role="status" aria-live="polite"></p>'
+            f'<nav class="g6-rail" aria-label="Studio">{home}'
+            + group('Fiches' if fr else 'Sheets', items) + '</nav>')
+
+
+def shell(locale, title, inner, path, page_id='',mins=None,status='draft',section='corpus',kicker=None,pager=''):
     """Reading layout for corpus, labs, studies, challenges and reference pages."""
     study='Marquer comme étudié' if locale=='fr' else 'Mark as studied'
     live='Version d’étude · non ratifiée' if locale=='fr' else 'Study edition · not ratified'
@@ -125,7 +177,7 @@ def shell(locale, title, inner, path, page_id='',mins=None,status='draft',sectio
     foot=f'<div class="g6-doc__foot">{complete}<span>{live}</span></div>'
     description=('Méthodes, preuves et autonomie' if locale=='fr' else 'Methods, evidence and autonomy')
     reading_page(DIST,locale,path,title=f'{title} · {CORPUS_NAME}',description=description,section=section,rail=rail(locale,path),
-                 prose=inner,crumbs=crumbs,meta=meta,foot=foot,study_ids=study_ids(),edition=EDITION,footer_note=rights)
+                 prose=inner,crumbs=crumbs,meta=meta,foot=foot,study_ids=study_ids(),edition=EDITION,pager=pager,footer_note=rights)
 
 
 def topology(locale):
@@ -234,11 +286,16 @@ def hub_page(locale):
         if not navigable and route: raise ValueError(f'planned domain {domain["id"]} has unexpected public route')
         state_label=state_releases if domain['id']=='releases' else statuses[st]
         rows.append(ledger_row(i,domain['label'][locale],route if navigable else None,escape(domain['description'][locale]),st,state_label,extra_class=f'hub-domain hub-domain-{st}'))
+    paths=(('Lire le corpus' if fr else 'Read the corpus',f'/{locale}/index.html',f"{len(CATALOG['chapters'])} {'chapitres' if fr else 'chapters'} · {len(CATALOG['labs'])} {'ateliers' if fr else 'labs'} · {'méthodes, preuves, exercices' if fr else 'methods, evidence, exercises'}"),
+           ('Explorer les fiches studio' if fr else 'Explore the studio sheets',f'/{locale}/studio/index.html',f"{len(STUDIO['documents'])} {'projets documentés' if fr else 'documented projects'} · {'rôle, périmètre, preuves, dépôt' if fr else 'role, scope, evidence, repository'}"),
+           ('Vérifier les preuves' if fr else 'Check the evidence',f'/{locale}/experiments.html',('études bornées, protocoles préenregistrés, résultats publics' if fr else 'bounded studies, preregistered protocols, public results')))
+    cards=''.join(f'<a class="g6-path" href="{href}"><span class="g6-label">{escape(title)}</span><p>{escape(desc)}</p><span class="g6-action__arrow" aria-hidden="true">→</span></a>' for title,href,desc in paths)
     body=(f'<section class="g6-hero"><div class="g6-hero__copy"><span class="g6-label">{escape(kicker)}</span><h1 class="g6-display">{escape(intro)}</h1>'
           f'<p class="g6-lede">{escape(subtitle)}</p><div class="g6-hero__actions"><a class="g6-action" href="/{locale}/challenges.html">{primary} <span class="g6-action__arrow" aria-hidden="true">↗</span></a>'
           f'<a class="g6-goto" href="/{locale}/index.html">{"Ouvrir le corpus" if fr else "Open the corpus"} <span aria-hidden="true">→</span></a></div></div>'
           f'<div class="g6-hero__aside">{specimen(locale,"gnuinlabs")}</div></section>'
-          f'<section class="g6-section" aria-labelledby="hub-index-title"><div class="g6-section__head"><div><span class="g6-label">01 <span aria-hidden="true">/</span> {escape(indexlabel)}</span><h2 id="hub-index-title">{escape(library)}</h2></div><p class="g6-section__note">{escape(section_sub)}</p></div>'
+          +f'<section class="g6-section" aria-label="{"Portes d’entrée" if fr else "Entry points"}"><div class="g6-section__head"><div><span class="g6-label">00 <span aria-hidden="true">/</span> {"Commencer" if fr else "Start"}</span><h2 id="hub-start-title">{"Trois portes d’entrée" if fr else "Three entry points"}</h2></div></div><div class="g6-paths">{cards}</div></section>'
+          +f'<section class="g6-section" aria-labelledby="hub-index-title"><div class="g6-section__head"><div><span class="g6-label">01 <span aria-hidden="true">/</span> {escape(indexlabel)}</span><h2 id="hub-index-title">{escape(library)}</h2></div><p class="g6-section__note">{escape(section_sub)}</p></div>'
           f'<ol class="g6-ledger g6-enter">{"".join(rows)}</ol></section>'
           f'<section class="g6-notice" aria-label="{"Provenance des contenus" if fr else "Content provenance"}"><span class="g6-label">02 <span aria-hidden="true">/</span> Provenance</span><p>{escape(provenance)}</p></section>')
     index_page(DIST,locale,f'/{locale}/hub.html',title='Documentation · gnu.in.labs',description=subtitle,section='hub',body=body,edition=EDITION)
@@ -246,7 +303,8 @@ def hub_page(locale):
 
 def registry_hero(locale,kicker,title,intro,status=None):
     st=f'<p class="g6-registry-count"><span>{escape(status[0])}</span><strong class="g6-num">{escape(status[1])}</strong></p>' if status else ''
-    return (f'<section class="g6-hero g6-hero--compact"><div class="g6-hero__copy"><span class="g6-label">{escape(kicker)}</span>'
+    lab=f'<span class="g6-label">{escape(kicker)}</span>' if kicker else ''
+    return (f'<section class="g6-hero g6-hero--compact"><div class="g6-hero__copy">{lab}'
             f'<h1 class="g6-display">{escape(title)}</h1><p class="g6-lede">{escape(intro)}</p>{st}</div></section>')
 
 
@@ -424,6 +482,7 @@ def studio_pages(locale):
                 +f'<section class="g6-section" aria-label="{escape(title)}"><ol class="g6-ledger g6-enter">{"".join(rows)}</ol></section>'
                 +f'<section class="g6-notice"><span class="g6-label">{"Édition" if fr else "Edition"} <span aria-hidden="true">/</span> {escape(STUDIO["edition"])}</span><p>{escape(notice)} <a href="/registry/studio-catalog.json">{"Registre machine" if fr else "Machine-readable registry"} ↗</a></p></section>')
     index_page(DIST,locale,f'/{locale}/studio/index.html',title=f'{title} · gnu.in.labs',description=intro,section='studio',body=index_body,edition=EDITION)
+    entries=[(f'/{locale}/studio/{d["slug"]}.html',unpack(DOCS/locale/'studio'/f"{d['slug']}.md")[0]['title']) for d in STUDIO['documents']]
     for doc in STUDIO['documents']:
         meta,body=unpack(DOCS/locale/'studio'/f"{doc['slug']}.md")
         rendered=render_markdown(body)
@@ -437,9 +496,78 @@ def studio_pages(locale):
               f'<p>{"Fiche publique" if fr else "Public sheet"} · {escape(doc["proof"])} · {escape(license_)} · {escape(STUDIO["edition"])}</p>'
               f'<p>{repo_link} · <a href="/registry/studio-catalog.json">{"Registre machine" if fr else "Machine-readable registry"} ↗</a></p></div></section>')
         lede=(f'Fiche projet publique · édition {STUDIO["edition"]} · preuve {doc["proof"]}' if fr else f'Public project sheet · edition {STUDIO["edition"]} · evidence {doc["proof"]}')
-        sheet=(registry_hero(locale,'Studio / Fiche',meta['title'],lede)
+        sheet=(registry_hero(locale,'',meta['title'],lede)
                +f'<div class="g6-section"><article class="g6-prose">{rendered}</article></div>'+prov)
-        index_page(DIST,locale,f'/{locale}/studio/{doc["slug"]}.html',title=f'{meta["title"]} · gnu.in.labs',description=plain_summary(body),section='studio',body=sheet,edition=EDITION)
+        sheet_path=f'/{locale}/studio/{doc["slug"]}.html'
+        crumbs=f'<a href="/{locale}/studio/index.html">Studio</a> <span aria-hidden="true">/</span> {"Fiche" if fr else "Sheet"}'
+        sheet_meta=state('stable','SOURCE-QUALIFIED')+f'<span class="g6-num">{escape(STUDIO["edition"])}</span>'
+        sheet_foot=(f'<div class="g6-doc__foot"><span>{"Fiche en édition de travail · non ratifiée" if fr else "Draft-edition sheet · not ratified"}</span></div>')
+        reading_page(DIST,locale,sheet_path,title=f'{meta["title"]} · gnu.in.labs',description=plain_summary(body),section='studio',
+                     rail=studio_rail(locale,sheet_path),prose=sheet,crumbs=crumbs,meta=sheet_meta,foot=sheet_foot,
+                     study_ids=study_ids(),edition=EDITION,pager=pager_for(locale,entries,sheet_path),footer_note=notice)
+
+
+def _plain(html_text):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', html_text))).strip()
+
+
+def _classify(rel, locale):
+    p = rel[len('/' + locale + '/'):]
+    if p == 'hub.html': return 'hub', 'hub'
+    if p == 'index.html': return 'home', 'corpus'
+    if p.startswith('chapters/'): return 'chapter', 'corpus'
+    if p.startswith('labs/'): return 'lab', 'corpus'
+    if p == 'studio/index.html': return 'studio', 'studio'
+    if p.startswith('studio/'): return 'studio-sheet', 'studio'
+    if p.startswith('studies/'): return 'study', 'experiments'
+    if p == 'experiments.html': return 'experiments', 'experiments'
+    if p == 'challenges.html': return 'challenges', 'challenges'
+    if p == 'projects.html': return 'projects', 'projects'
+    if p.startswith('projects/'): return 'project', 'projects'
+    if p == 'api.html': return 'api', 'references'
+    if p == 'sdk.html': return 'sdk', 'references'
+    if p == 'guides.html': return 'guides', 'guides'
+    if p.startswith('guides/'): return 'guide', 'guides'
+    if p == 'releases.html': return 'releases', 'releases'
+    if p == 'ecosystem.html': return 'ecosystem', 'ecosystem'
+    if p in ('governance.html', 'references.html', 'topologies.html', 'templates.html'):
+        return p[:-5], 'resources'
+    return 'page', 'docs'
+
+
+def write_spine_map():
+    """Generate the global search/atlas map from the built pages; never ship a stale sitemap."""
+    pages = [
+        {'domain': 'live', 'path': '/', 'locale': 'fr', 'family': 'home', 'title': 'Des logiciels indépendants. Une vision cohérente.'},
+        {'domain': 'live', 'path': '/?lang=en', 'locale': 'en', 'family': 'home', 'title': 'Independent software. One coherent vision.'},
+        {'domain': 'live', 'path': '/login', 'locale': 'fr', 'family': 'access', 'title': 'Portail opérateur'},
+        {'domain': 'live', 'path': '/login?lang=en', 'locale': 'en', 'family': 'access', 'title': 'Operator portal'},
+    ]
+    for locale in ('fr', 'en'):
+        series = {
+            'chapter': [f'/{locale}/chapters/{x["id"]}.html' for x in CATALOG['chapters']],
+            'lab': [f'/{locale}/labs/{slug}.html' for slug in CATALOG['labs']],
+            'studio-sheet': [f'/{locale}/studio/{d["slug"]}.html' for d in STUDIO['documents']],
+            'study': [f'/{locale}/studies/{slug}.html' for slug in STUDIES],
+        }
+        for file in sorted((DIST / locale).rglob('*.html')):
+            rel = '/' + file.relative_to(DIST).as_posix()
+            src = file.read_text('utf-8')
+            h1 = re.search(r'<h1[^>]*>(.*?)</h1>', src, re.S)
+            title = _plain(h1.group(1)) if h1 else _plain(re.search(r'<title>(.*?)</title>', src, re.S).group(1))
+            lede = re.search(r'<p class="g6-lede">(.*?)</p>', src, re.S)
+            sections = [{'id': i, 'title': _plain(t)} for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', src, re.S)]
+            family, section = _classify(rel, locale)
+            entry = {'domain': 'docs', 'path': rel, 'locale': locale, 'family': family, 'section': section,
+                     'title': title, 'lede': _plain(lede.group(1)) if lede else '', 'sections': sections}
+            order = series.get(family)
+            if order and rel in order:
+                i = order.index(rel)
+                entry['prev'] = order[i - 1] if i > 0 else None
+                entry['next'] = order[i + 1] if i + 1 < len(order) else None
+            pages.append(entry)
+    payload = {'schema': 'gnu6.navmap.v1', 'origins': {'live': 'https://gnu6.live', 'docs': ''}, 'pages': pages, 'services': []}
+    (DIST / 'spine-map.js').write_text('window.GNU6_MAP = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 
 
 def build():
@@ -472,7 +600,7 @@ def build():
         (DIST/'challenges'/'protocols').mkdir(parents=True,exist_ok=True)
         copy2(DOCS/'challenges'/'protocols'/protocol, DIST/'challenges'/'protocols'/protocol)
     copy2(DOCS/'challenges'/'PROVENANCE.json', DIST/'challenges'/'PROVENANCE.json')
-    for file in ('style.css','app.js','spine.css','spine.js','spine-map.js'):
+    for file in ('style.css','app.js','spine.css','spine.js'):
         copy2(SITE/file,DIST/file)
     copytree(SITE/'gnu6',DIST/'gnu6')
     copytree(SITE/'motion',DIST/'motion')
@@ -482,6 +610,9 @@ def build():
     copytree(DOCS/'diagrams',DIST/'mermaid')
     copytree(DOCS/'templates',DIST/'templates')
     for locale in CATALOG['locales']:
+        chapter_entries=[(f'/{locale}/chapters/{x["id"]}.html',unpack(DOCS/locale/'chapters'/f"{x['id']}.md")[0]['title']) for x in CATALOG['chapters']]
+        lab_entries=[(f'/{locale}/labs/{slug}.html',unpack(DOCS/locale/'labs'/f'{slug}.md')[0]['title']) for slug in CATALOG['labs']]
+        study_entries=[(f'/{locale}/studies/{slug}.html',unpack(DOCS/locale/'studies'/f'{slug}.md')[0]['title']) for slug in STUDIES]
         hub_page(locale)
         ecosystem_page(locale)
         challenge_meta,challenge_body=unpack(DOCS/locale/'challenges.md')
@@ -493,17 +624,17 @@ def build():
         releases_page(locale)
         studio_pages(locale)
         study_meta,study_body=unpack(DOCS/locale/'studies'/'cuda-05d.md')
-        shell(locale,study_meta['title'],render_markdown(study_body),f'/{locale}/studies/cuda-05d.html',status=study_meta['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
+        shell(locale,study_meta['title'],render_markdown(study_body),f'/{locale}/studies/cuda-05d.html',status=study_meta['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies',pager=pager_for(locale,study_entries,f'/{locale}/studies/cuda-05d.html'))
         study_meta_e,study_body_e=unpack(DOCS/locale/'studies'/'cuda-05e.md')
-        shell(locale,study_meta_e['title'],render_markdown(study_body_e),f'/{locale}/studies/cuda-05e.html',status=study_meta_e['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
+        shell(locale,study_meta_e['title'],render_markdown(study_body_e),f'/{locale}/studies/cuda-05e.html',status=study_meta_e['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies',pager=pager_for(locale,study_entries,f'/{locale}/studies/cuda-05e.html'))
         study_meta_f,study_body_f=unpack(DOCS/locale/'studies'/'cuda-05f.md')
-        shell(locale,study_meta_f['title'],render_markdown(study_body_f),f'/{locale}/studies/cuda-05f.html',status=study_meta_f['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
+        shell(locale,study_meta_f['title'],render_markdown(study_body_f),f'/{locale}/studies/cuda-05f.html',status=study_meta_f['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies',pager=pager_for(locale,study_entries,f'/{locale}/studies/cuda-05f.html'))
         study_meta_g,study_body_g=unpack(DOCS/locale/'studies'/'cuda-05g.md')
-        shell(locale,study_meta_g['title'],render_markdown(study_body_g),f'/{locale}/studies/cuda-05g.html',status=study_meta_g['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
+        shell(locale,study_meta_g['title'],render_markdown(study_body_g),f'/{locale}/studies/cuda-05g.html',status=study_meta_g['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies',pager=pager_for(locale,study_entries,f'/{locale}/studies/cuda-05g.html'))
         study_meta_h,study_body_h=unpack(DOCS/locale/'studies'/'cuda-05h.md')
-        shell(locale,study_meta_h['title'],render_markdown(study_body_h),f'/{locale}/studies/cuda-05h.html',status=study_meta_h['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
+        shell(locale,study_meta_h['title'],render_markdown(study_body_h),f'/{locale}/studies/cuda-05h.html',status=study_meta_h['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies',pager=pager_for(locale,study_entries,f'/{locale}/studies/cuda-05h.html'))
         g_meta,g_body=unpack(DOCS/locale/'studies'/'gnostral-rtx3070.md')
-        shell(locale,g_meta['title'],render_markdown(g_body),f'/{locale}/studies/gnostral-rtx3070.html',status=g_meta['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies')
+        shell(locale,g_meta['title'],render_markdown(g_body),f'/{locale}/studies/gnostral-rtx3070.html',status=g_meta['status'],section='experiments',kicker='Études' if locale=='fr' else 'Studies',pager=pager_for(locale,study_entries,f'/{locale}/studies/gnostral-rtx3070.html'))
         for path in [DOCS/locale/'index.md',*sorted((DOCS/locale/'chapters').glob('*.md')),*sorted((DOCS/locale/'labs').glob('*.md'))]:
             m,body=unpack(path)
             page_id=m['id']
@@ -518,7 +649,13 @@ def build():
                 inner=home_hero(locale)+corpus_ledger(locale)+f'<section class="g6-section home-note">{inner.replace("<h1","<h2").replace("</h1>","</h2>")}</section>'
             section='' if path.name=='index.md' else path.parent.name+'/'
             htmlpath=f'/{locale}/{section}{path.stem}.html'
-            shell(locale,str(m.get('title',CORPUS_NAME)),inner,htmlpath,page_id,m.get('duration'),m.get('status','draft'))
+            if path.parent.name=='chapters':
+                pager_html=pager_for(locale,chapter_entries,htmlpath)
+            elif path.parent.name=='labs':
+                pager_html=pager_for(locale,lab_entries,htmlpath)
+            else:
+                pager_html=''
+            shell(locale,str(m.get('title',CORPUS_NAME)),inner,htmlpath,page_id,m.get('duration'),m.get('status','draft'),pager=pager_html)
         for slug in ('governance','references'):
             meta,body=unpack(DOCS/locale/f'{slug}.md')
             shell(locale,meta['title'],render_markdown(body),f'/{locale}/{slug}.html')
@@ -526,6 +663,7 @@ def build():
         shell(locale,'Modèles' if locale=='fr' else 'Templates',template_index(locale),f'/{locale}/templates.html')
     build_pages(DIST, CATALOG['locales'], EDITION, render_markdown)
     build_gnosix_pages(DIST, CATALOG['locales'], EDITION, render_markdown)
+    write_spine_map()
     (DIST/'index.html').write_text(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/fr/hub.html"><title>{escape(CORPUS_NAME)}</title></head><body><a href="/fr/hub.html">Portail français →</a></body></html>',encoding='utf-8')
     index_page(DIST,'fr','/404.html',title=f'404 · {CORPUS_NAME}',description='Page introuvable / Page not found',section='',edition=EDITION,
                body=registry_hero('fr','HTTP 404','Page introuvable','Cette route n’existe pas. This route does not exist.')
