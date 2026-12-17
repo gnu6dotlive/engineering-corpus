@@ -6,6 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 import yaml
+from gnu6_shell import SYSTEM_LINKS
 
 
 class Page(HTMLParser):
@@ -75,6 +76,23 @@ def check(root):
             identities[identity]=slug
     expected={'index.html','404.html'}
     for lang in catalog['locales']:
+        expected.add(f'{lang}/hub.html')
+        expected.add(f'{lang}/projects.html')
+        expected.add(f'{lang}/projects/gnostral/index.html')
+        expected.add(f'{lang}/projects/gnosix/index.html')
+        expected.update(f'{lang}/projects/gnosix/{name}.html' for name in ('overview','status','roadmap','evidence','methodology'))
+        expected.update(f'{lang}/projects/gnostral/{name}.html' for name in ('overview','capabilities','questlog','roadmap','architecture','reproducibility'))
+        expected.add(f'{lang}/ecosystem.html')
+        expected.update((f'{lang}/guides.html', f'{lang}/guides/api-verification.html', f'{lang}/releases.html'))
+        expected.add(f'{lang}/studies/cuda-05d.html')
+        expected.add(f'{lang}/studies/cuda-05e.html')
+        expected.add(f'{lang}/studies/cuda-05f.html')
+        expected.add(f'{lang}/studies/cuda-05g.html')
+        expected.add(f'{lang}/studies/cuda-05h.html')
+        expected.add(f'{lang}/studies/gnostral-rtx3070.html')
+        expected.add(f'{lang}/experiments.html')
+        expected.add(f'{lang}/challenges.html')
+        expected.update((f'{lang}/sdk.html',f'{lang}/api.html'))
         expected.update(f'{lang}/{directory}/{slug}.html' for directory,slug in units)
         expected.update(f'{lang}/{slug}.html' for slug in ('index','topologies','templates','governance','references'))
         for slug in ('index','governance','references'):
@@ -97,7 +115,9 @@ def check(root):
         for tag,key,ref in page.refs:
             url=urlsplit(ref)
             if url.scheme or url.netloc:
-                require(tag=='a' and key=='href' and url.scheme=='https' and rel.endswith('/references.html'), f'{rel} unexpected external reference {ref}')
+                if tag=='a' and key=='href' and ref in SYSTEM_LINKS:
+                    continue  # ADR-0001: exact GNU6 system-bar links, identical on every page
+                require(tag=='a' and key=='href' and url.scheme=='https' and (rel.endswith('/references.html') or (rel.endswith('/api.html') and url.netloc=='github.com') or (rel.endswith('/guides/api-verification.html') and url.netloc=='github.com') or (rel.endswith('/challenges.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.endswith('/studies/cuda-05g.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.endswith('/studies/cuda-05h.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.startswith(('fr/projects/gnostral/','en/projects/gnostral/')) and url.netloc=='github.com' and url.path.startswith('/tension-atoi/gnostral.rs')) or (rel.startswith(('fr/projects/gnosix/','en/projects/gnosix/')) and url.netloc=='github.com' and url.path.startswith('/tension-atoi/gnosix'))), f'{rel} unexpected external reference {ref}')
                 continue
             raw=unquote(url.path)
             target=(dist/raw.lstrip('/') if raw.startswith('/') else (dist/rel).parent/raw) if raw else dist/rel
