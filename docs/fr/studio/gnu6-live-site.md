@@ -25,6 +25,21 @@ d'accès fichier/shell.
 Points ouverts : le portail public `in.gnu6.live` / `auth.gnu6.live` n'est pas encore déployé (routes
 présentes dans l'edge public, réponse 502 tant que la pile `in-gnu6-live` n'est pas lancée).
 
+## Architecture et interfaces
+
+- Site statique bilingue FR/EN servi par nginx depuis `public/` : accueil gnosix, `/lab/`, `/docs/`, portail client `/portail`.
+- Chaque route a son pendant `/en/` ; pas de base, pas de session, pas de runtime applicatif.
+- `content/registry.yaml` et `docs/PUBLIC_CLAIM_LEDGER.md` décrivent l'application retirée.
+- Gates : `npm run verify`, `npm run test:e2e` ; contrats `contracts/motion/`, déploiements `deploy/lab/` et `deploy/production/`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| `npm run verify` (79 tests) et `npm run test:e2e` (34 tests) passés le 2026-12-17 | Portail public `in.gnu6.live` / `auth.gnu6.live` non déployé |
+| Aucun runtime applicatif, aucune évaluation dynamique, aucun accès fichier/shell | Réponse 502 tant que la pile du portail n'est pas lancée |
+| Parité des routes FR/EN | Les historiques de l'application retirée ne sont pas publiés |
+
 ## Documentation
 
 - `README.md`, `AGENTS.md`

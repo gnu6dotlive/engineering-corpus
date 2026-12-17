@@ -26,6 +26,21 @@ verification receipts under `receipts/`.
 
 Gates: `npm run check`, `npm run build`; tests in `tests/`.
 
+## Architecture and interfaces
+
+- Static application (`app.html`, `index.html`, `assets/`, `src/`, `tests/`, `tools/`) and thematic pages: `gnosix.html`, `gnosix-ds.html`, `gnostral.html`, `calix.html`, `ingnu6.html`, `blob-in.html`, `comprendre.html`, `methode.html`, `parcours.html`, `chronologie.html`, `verifier.html`.
+- English version under `en/`, PDF exports under `exports/`, verification receipts under `receipts/`.
+- Dated editorial snapshot (tag `2026-10-29`); public repositories prevail in case of divergence.
+- Gates: `npm run check`, `npm run build`.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| Dated snapshot, FR/EN pages, PDF exports and receipts | Does not track projects continuously |
+| Static application without remote build dependency | Facts may diverge from repositories since the snapshot |
+| Four repositories explained without jargon | — |
+
 ## Documentation
 
 - `README.md`, `docs/COQUILLE.md`, `package.json`

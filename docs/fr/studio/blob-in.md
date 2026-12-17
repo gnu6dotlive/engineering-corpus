@@ -30,6 +30,21 @@ redimensionnement, captures, fermeture). Preuves dans `evidence/` (traces, journ
 Points ouverts : gates qualifiées/non qualifiées listées dans le spine d'intégration ; preuves
 externes à archiver selon le README.
 
+## Architecture et interfaces
+
+- Surface Wayland/Hyprland en Rust (`winit`, `wgpu`, `egui`) : le runtime blob.in calcule les frames, la surface les affiche.
+- Contrat `BLOB-FRAME-v1` : Unix `SOCK_SEQPACKET`, memfd scellé transmis par `SCM_RIGHTS`.
+- Le viewport ne calcule aucune géométrie ; seuls les contours de contrôle sont locaux, masquables avec `G`.
+- Le mode « Éclairé » est un ombrage 2D dérivé des normales, pas un rendu 3D.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Crates `blob-frame`, `blob-frame-testserver`, `showcase` et leurs rôles | Gates qualifiées/non qualifiées listées dans le spine d'intégration |
+| Serveur de test isolé avec mires et 19 pannes injectables | Preuves externes à archiver selon le README |
+| E2E `scripts/e2e_hyprland.py` sur une vraie fenêtre | Pas de dépôt public à ce jour |
+
 ## Documentation
 
 - `README.md`, `docs/PROGRAM-INTEGRATION-SPINE-20261012.md`

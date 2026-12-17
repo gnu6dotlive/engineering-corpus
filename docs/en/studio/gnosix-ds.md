@@ -22,6 +22,21 @@ Four layers: rules (`core/rules.json`), tokens, semantic roles, components. **37
 idiom. The web tokens (`profiles/web/tokens.css`) are the source of the studio documentation
 rendering.
 
+## Architecture and interfaces
+
+- Four layers: rules (`core/rules.json`, 30 obligations), tokens, semantic roles, components.
+- Portable meaning is authoritative: each target (web, Compose, GPUI) states what it holds in its own idiom.
+- Web tokens (`profiles/web/tokens.css`) are the source of the studio documentation rendering.
+- 37 local gates via `tools.ci`.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| 37 local gates, `core/rules.json` contract | No accessibility certification claimed |
+| Version v4.6.0 and public changelog | Targets each declare their idiom: no single rendering imposed |
+| Web tokens consumed by the studio documentation | — |
+
 ## Documentation
 
 - `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `ROADMAP.md`

@@ -25,6 +25,21 @@ evaluation, no file/shell access.
 Open points: the public portal `in.gnu6.live` / `auth.gnu6.live` is not deployed yet (routes
 present in the public edge, 502 response until the `in-gnu6-live` stack is started).
 
+## Architecture and interfaces
+
+- Bilingual FR/EN static site served by nginx from `public/`: gnosix home, `/lab/`, `/docs/`, client portal `/portail`.
+- Every route has its `/en/` counterpart; no database, no session, no application runtime.
+- `content/registry.yaml` and `docs/PUBLIC_CLAIM_LEDGER.md` describe the retired application.
+- Gates: `npm run verify`, `npm run test:e2e`; contracts `contracts/motion/`, deployments `deploy/lab/` and `deploy/production/`.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| `npm run verify` (79 tests) and `npm run test:e2e` (34 tests) passed on 2026-12-17 | Public portal `in.gnu6.live` / `auth.gnu6.live` not deployed |
+| No application runtime, no dynamic evaluation, no file/shell access | 502 response until the portal stack is started |
+| FR/EN route parity | Retired application history is not published |
+
 ## Documentation
 
 - `README.md`, `AGENTS.md`

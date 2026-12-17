@@ -25,6 +25,21 @@ dans le cadre autorisé.
 Points ouverts : acceptation release entière ; lisibilité lecteur d'écran non revendiquée ;
 provisioning du profil personnel par défaut `SOURCE-QUALIFIED` ; handshake `gnos-ux-scene` séparé.
 
+## Architecture et interfaces
+
+- Coquille GPUI/Wayland : **Bar**, **Deck/AppStack**, **Utilities/OSD**, **Session**, **Dashboard**, **Workspaces**.
+- Frontière des affirmations : `docs/status/STATUS.md` (PROVEN / QUALIFIED / SOURCE-QUALIFIED / EXPERIMENTAL / OPEN).
+- Gates hermétiques `cargo xtask ci` ; `cargo xtask verify` touche l'hôte et reste dans un cadre autorisé.
+- Contrats `contracts/`, nommage `NAMING.md`, autorité `AUTHORITY.md`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Release expérimentale 26.11 « Ardoise », utilisée au quotidien | Acceptation complète de la release |
+| Gates hermétiques et frontière des claims documentée | Lisibilité lecteur d'écran non revendiquée |
+| Vocabulaire d'évidence explicite dans `STATUS.md` | Profil personnel par défaut `SOURCE-QUALIFIED` ; handshake `gnos-ux-scene` séparé |
+
 ## Documentation
 
 - `README.md`, `ARCHITECTURE.md`, `AUTHORITY.md` (description produit)

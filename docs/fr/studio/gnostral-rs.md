@@ -31,6 +31,21 @@ Points ouverts : Q-013-D (adaptateur moteur réel authentifié) NEXT / PROPOSED 
 de deux modèles), Q-015 (admission selon les ressources), Q-016 (SLO client) proposés non qualifiés ;
 pas un serveur multi-modèle prêt à déployer.
 
+## Architecture et interfaces
+
+- Workspace Rust : moteur d'inférence, noyau, quantisation dense/embeddings/MoE, superviseur de processus, bancs d'essai.
+- `QUESTLOG.md` est l'autorité d'exécution ; classes de preuve et verdicts dans `docs/EVIDENCE_MODEL.md`.
+- `EngineProvider v0` (Rust) est le contrat expérimental épinglé : crate `0.0.1`, `publish = false`.
+- Gates : `cargo test` du workspace ; runs d'évidence versionnés sous `evidence/runs/` et `docs/lab/reports/`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Q-010 : experts CPU Q2_K/Q3_K, médiane 9,51 → 20,18 tok/s sur un hôte et un modèle | Q-013-D : adaptateur moteur réel authentifié, NEXT / PROPOSED |
+| Q-011 : placement au chargement 22/21/21 → 13/12/13 | Q-014 cycle de vie de deux modèles, Q-015 admission, Q-016 SLO client : proposés non qualifiés |
+| Q-012 : un binaire, trois familles, 3/3 ; Q-013-C : cycle dense et +8 Mio GPU après arrêt | Pas un serveur multi-modèle prêt à déployer |
+
 ## Documentation
 
 - `README.md`, `QUESTLOG.md`, `docs/START_HERE.md`, `docs/CAPABILITY_MATRIX.md`

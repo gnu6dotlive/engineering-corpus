@@ -25,6 +25,21 @@ within the authorised frame.
 Open points: full release acceptance; screen-reader legibility not claimed; default personal
 profile provisioning `SOURCE-QUALIFIED`; separate `gnos-ux-scene` handshake.
 
+## Architecture and interfaces
+
+- GPUI/Wayland shell: **Bar**, **Deck/AppStack**, **Utilities/OSD**, **Session**, **Dashboard**, **Workspaces**.
+- Claim boundary: `docs/status/STATUS.md` (PROVEN / QUALIFIED / SOURCE-QUALIFIED / EXPERIMENTAL / OPEN).
+- Hermetic gates `cargo xtask ci`; `cargo xtask verify` touches the host and stays within an authorised frame.
+- Contracts `contracts/`, naming `NAMING.md`, authority `AUTHORITY.md`.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| Experimental 26.11 "Ardoise" release, used daily | Full release acceptance |
+| Hermetic gates and documented claim boundary | Screen-reader legibility not claimed |
+| Explicit evidence vocabulary in `STATUS.md` | Default personal profile `SOURCE-QUALIFIED`; separate `gnos-ux-scene` handshake |
+
 ## Documentation
 
 - `README.md`, `ARCHITECTURE.md`, `AUTHORITY.md` (product description)

@@ -31,6 +31,21 @@ Open points: Q-013-D (authenticated real engine adapter) NEXT / PROPOSED; Q-014 
 lifecycle), Q-015 (resource-based admission), Q-016 (client SLO) proposed, not qualified; not a
 ready-to-deploy multi-model server.
 
+## Architecture and interfaces
+
+- Rust workspace: inference engine, kernel, dense/embeddings/MoE quantisation, process supervisor, benches.
+- `QUESTLOG.md` is the execution authority; evidence classes and verdicts in `docs/EVIDENCE_MODEL.md`.
+- `EngineProvider v0` (Rust) is the pinned experimental contract: crate `0.0.1`, `publish = false`.
+- Gates: workspace `cargo test`; evidence runs versioned under `evidence/runs/` and `docs/lab/reports/`.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| Q-010: borrowed Q2_K/Q3_K CPU experts, median 9.51 → 20.18 tok/s on one host and model | Q-013-D: authenticated real engine adapter, NEXT / PROPOSED |
+| Q-011: load placement 22/21/21 → 13/12/13 | Q-014 two-model lifecycle, Q-015 admission, Q-016 client SLO: proposed, unqualified |
+| Q-012: one binary, three families, 3/3; Q-013-C: dense lifecycle and +8 MiB GPU after stop | Not a deployable multi-model server |
+
 ## Documentation
 
 - `README.md`, `QUESTLOG.md`, `docs/START_HERE.md`, `docs/CAPABILITY_MATRIX.md`
