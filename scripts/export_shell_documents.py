@@ -71,39 +71,54 @@ def parse_semantic(html):
     parser.close()
     return parser.nodes
 
-def export_documents():
+def build_page(relative, ident, kind, locale, route, legacy_route):
+    raw = (ROOT / relative).read_bytes()
+    metadata, body = unpack(ROOT / relative)
+    if metadata.get("status") not in {"draft", "reviewed", "adopted"}:
+        raise UnsafeDocument("Unsupported editorial status in " + relative)
+    if metadata.get("id") != ident:
+        raise UnsafeDocument("Source id mismatch in " + relative)
+    nodes = parse_semantic(render_markdown(body))
+    if sum(node.get("tag") == "h1" for node in nodes) != 1:
+        raise UnsafeDocument("Expected one heading in " + relative)
+    anchors = []
+    def collect(items):
+        for item in items:
+            if "id" in item.get("attrs", {}):
+                anchors.append(item["attrs"]["id"])
+            collect(item.get("children", []))
+    collect(nodes)
+    if len(set(anchors)) != len(anchors):
+        raise UnsafeDocument("Duplicate anchor in " + relative)
+    return {
+        "id": ident, "kind": kind, "locale": locale,
+        "route": route,
+        "legacy_route": legacy_route,
+        "title": metadata["title"], "status": metadata["status"],
+        "duration": metadata.get("duration"), "source": relative,
+        "source_sha256": hashlib.sha256(raw).hexdigest(),
+        "anchors": anchors, "nodes": nodes,
+    }
+
+def export_documents(include_studio=False):
     pages = []
     chapters = [row["id"] for row in CATALOG["chapters"]]
+    studio = []
+    if include_studio:
+        registry = json.loads((ROOT / "docs" / "studio-registry.json").read_text("utf-8"))
+        studio = [doc["slug"] for doc in registry["documents"]]
     for locale in ("fr", "en"):
         for kind, slug in [("home", "index"), *[("chapter", slug) for slug in chapters]]:
             relative = f"docs/{locale}/index.md" if kind == "home" else f"docs/{locale}/chapters/{slug}.md"
-            raw = (ROOT / relative).read_bytes()
-            metadata, body = unpack(ROOT / relative)
-            if metadata.get("status") not in {"draft", "reviewed", "adopted"}:
-                raise UnsafeDocument("Unsupported editorial status in " + relative)
-            if metadata.get("id") != ("home" if kind == "home" else slug):
-                raise UnsafeDocument("Source id mismatch in " + relative)
-            nodes = parse_semantic(render_markdown(body))
-            if sum(node.get("tag") == "h1" for node in nodes) != 1:
-                raise UnsafeDocument("Expected one heading in " + relative)
-            anchors = []
-            def collect(items):
-                for item in items:
-                    if "id" in item.get("attrs", {}):
-                        anchors.append(item["attrs"]["id"])
-                    collect(item.get("children", []))
-            collect(nodes)
-            if len(set(anchors)) != len(anchors):
-                raise UnsafeDocument("Duplicate anchor in " + relative)
-            pages.append({
-                "id": metadata["id"], "kind": kind, "locale": locale,
-                "route": f"/docs/{locale}" if kind == "home" else f"/docs/{locale}/chapters/{slug}",
-                "legacy_route": f"/{locale}/index.html" if kind == "home" else f"/{locale}/chapters/{slug}.html",
-                "title": metadata["title"], "status": metadata["status"],
-                "duration": metadata.get("duration"), "source": relative,
-                "source_sha256": hashlib.sha256(raw).hexdigest(),
-                "anchors": anchors, "nodes": nodes,
-            })
+            route = f"/docs/{locale}" if kind == "home" else f"/docs/{locale}/chapters/{slug}"
+            legacy_route = f"/{locale}/index.html" if kind == "home" else f"/{locale}/chapters/{slug}.html"
+            pages.append(build_page(relative, "home" if kind == "home" else slug, kind, locale, route, legacy_route))
+        for slug in studio:
+            relative = f"docs/{locale}/studio/{slug}.md"
+            pages.append(build_page(
+                relative, slug, "studio", locale,
+                f"/docs/{locale}/studio/{slug}", f"/{locale}/studio/{slug}.html",
+            ))
     return {
         "schema": "gnu6.corpus.semantic.v1",
         "source_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),

@@ -14,6 +14,8 @@
 
 'exports/gnu6-shell-documents.v1.json', schéma 'gnu6.corpus.semantic.v1', créé hors réseau depuis 18 documents sources réels (8 chapitres + index, FR et EN).
 
+Le bundle canonique dérivé `exports/gnu6-docs-content.v1.json` étend ce socle de 22 fiches studio bilingues (40 documents au total) sans modifier l'artefact de 18 documents ci-dessus. Chaque fiche studio conserve son identifiant, sa route `/{locale}/studio/{slug}`, sa source et son empreinte SHA-256.
+
 Chaque document est décrit par son identifiant, route interne, URL héritée, statut, source, SHA-256, ancres et arbre sémantique strictement validé. Aucun script, style, iframe, attribut événementiel ou lien javascript n'est accepté. Il s'agit de nœuds sémantiques et non de HTML exécutable.
 
 Le consommateur doit verrouiller le SHA-256 exact de cet artefact et l'identité Git de l'édition. Aucun accès à GitHub ni aux dépôts sources n'est nécessaire à la lecture.

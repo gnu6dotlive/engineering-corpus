@@ -33,10 +33,16 @@ The `docs.gnu6.live` host is offline for now: the built hub is in [`dist/`](dist
 | `/fr/guides.html`, `/en/guides.html` | Source-pinned draft teaching guide inventory |
 | `/fr/guides/api-verification.html`, `/en/guides/api-verification.html` | RED/GREEN symbol verification using fictional local Python fixtures |
 | `/fr/releases.html`, `/en/releases.html` | Explicitly empty corpus release inventory: **zero verified tags** |
+| `/fr/studio/index.html`, `/en/studio/index.html` | Public studio project sheets: 11 projects, FR and EN |
 | `/registry/guide-catalog.json`, `/registry/release-catalog.json` | Machine-readable, versioned guide and release provenance |
+| `/registry/studio-catalog.json` | Machine-readable, versioned studio sheet provenance |
 
 `docs/hub.json` is the editorial navigation index and
 `docs/source-registry.json` is the curated, pinned source manifest.
+`exports/gnu6-docs-content.v1.json` is the canonical content bundle: the 18
+corpus documents plus the 22 bilingual studio sheets, each with its source
+SHA-256 and semantic tree. The pilot shell export
+`exports/gnu6-shell-documents.v1.json` stays at 18 corpus documents.
 The API section references the experimental `gnostral.rs`
 `EngineProvider v0` Rust trait at an exact Git commit with source-file
 SHA-256, crate version `0.0.1` and `publish = false`. This is **not a
