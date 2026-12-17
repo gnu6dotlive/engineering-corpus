@@ -1,0 +1,75 @@
+<!doctype html><html lang="en" data-g6-domain="docs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111418"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F3ED">
+<title>calix — Arch package manager · gnu.in.labs</title><meta name="description" content="Role. One native desktop surface (GPUI) for every Arch package source: official repositories, AUR, Flatpak, AppImages, Cargo, NPM; Zig 0.16 engine.">
+<meta property="og:type" content="website"><meta property="og:title" content="calix — Arch package manager · gnu.in.labs"><meta property="og:description" content="Role. One native desktop surface (GPUI) for every Arch package source: official repositories, AUR, Flatpak, AppImages, Cargo, NPM; Zig 0.16 engine.">
+<meta property="og:image" content="https://docs.gnu6.live/gnu6/social/docs-og.png"><meta property="og:url" content="https://docs.gnu6.live/en/studio/calix.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/gnu6/identity/gnuinlabs-64.png"><link rel="apple-touch-icon" href="/gnu6/identity/gnuinlabs-128.png">
+<link rel="stylesheet" href="/gnu6/gnu6.css?v=4.2.1"><link rel="stylesheet" href="/style.css?v=4.2.1"><link rel="stylesheet" href="/spine.css">
+<link rel="stylesheet" href="/context/context-menu.css?v=1.0.3"><link rel="stylesheet" href="/motion/g6-motion.css"><link rel="stylesheet" href="/motion/g6-site-nav.css">
+<script src="/motion/g6-motion.js"></script><script src="/motion/rig-data.js" defer></script><script src="/motion/identity-rig.js" defer></script><script src="/motion/g6-bar.js" defer></script><script src="/motion/g6-site-nav.js" defer></script>
+<script src="/spine-map.js" defer></script><script type="module" src="/context/context-adapter.js?v=1.0.3"></script><script src="/spine.js" defer></script>
+<link rel="alternate" hreflang="en" href="/en/studio/calix.html"><link rel="alternate" hreflang="fr" href="/fr/studio/calix.html"></head><body class="g6-site g6-site--docs"><a class="g6-skip" href="#content">Skip to content</a><header class="g6-sysbar"><div class="g6-frame g6-sysbar__inner">
+<div class="g6-site-motion" data-g6-site-nav>
+<button class="g6-bar__cube" type="button" aria-label="Open GNU6"><span class="g6-bar__rig" aria-hidden="true"><img class="g6-site-motion__fallback" src="/gnu6/identity/gnuinlabs-64.png" width="32" height="32" alt=""></span></button>
+<a class="g6-bar__title" href="/en/hub.html" aria-label="docs.gnu6.live"><span class="g6-tw">docs.gnu6.live</span></a>
+<span class="g6-site-motion__status" role="status" aria-live="polite"></span></div>
+<nav class="g6-sysnav" aria-label="Main navigation"><a href="https://gnu6.live/?lang=en" data-g6-nav-destination="live">Home</a><a href="/en/hub.html" aria-current="true">Docs</a><a href="https://gnu6.live/motion/index.html">Motion <span class="g6-ext" aria-hidden="true">↗</span></a><a href="https://github.com/tension-atoi">Code <span class="g6-ext" aria-hidden="true">↗</span></a></nav>
+<div class="g6-sysbar__end"><fieldset class="g6-site-motion-switch" data-g6-site-motion aria-label="Motion mode">
+<legend class="g6-visually-hidden">Motion mode</legend>
+<label>Animated<input type="radio" name="g6-site-mode" value="full" checked></label>
+<label>Off<input type="radio" name="g6-site-mode" value="off"></label>
+</fieldset><a class="g6-lang lang" href="/fr/studio/calix.html" hreflang="fr" lang="fr" aria-label="Voir en français">FR</a>
+<a class="g6-action g6-action--portal" href="https://gnu6.live/login?lang=en">Portal</a>
+<details class="g6-sysmenu"><summary>Menu</summary><nav class="g6-sysmenu__panel" aria-label="Compact navigation"><a href="https://gnu6.live/?lang=en" data-g6-nav-destination="live"><span>Home</span><span aria-hidden="true">→</span></a><a href="/en/hub.html" aria-current="page"><span>Docs</span><span aria-hidden="true">→</span></a><a href="https://gnu6.live/motion/index.html"><span>Motion</span><span aria-hidden="true">↗</span></a><a href="https://github.com/tension-atoi"><span>Code</span><span aria-hidden="true">↗</span></a><a href="https://gnu6.live/login?lang=en"><span>Portal</span><span aria-hidden="true">→</span></a><a href="/fr/studio/calix.html" hreflang="fr" lang="fr"><span>Voir en français</span><span aria-hidden="true">FR</span></a></nav></details></div>
+</div></header><div class="g6-spine__mobile-wrap"><button type="button" class="g6-spine__mobile" data-g6-spine-toggle aria-controls="gnu6-spine" aria-expanded="false">☰ Navigation</button></div><div class="g6-spine-shell"><aside class="g6-spine" id="gnu6-spine" aria-label="GNU6 and Docs navigation"><div class="g6-spine__header"><span class="g6-spine__brand">ESPACE / GNU6</span><div class="g6-spine__domains"><a href="https://gnu6.live/?lang=en">GNU6</a><a data-domain-active="true" href="/en/hub.html">Docs</a></div></div><div class="g6-spine__actions"><button type="button" class="g6-spine__control" data-g6-open-search>Search <kbd>/</kbd></button><button type="button" class="g6-spine__control" data-g6-open-atlas>Explore ▦</button></div><nav class="g6-spine__group" aria-label="Documentation paths"><span class="g6-spine__label">BROWSE</span><a href="/en/hub.html"><span aria-hidden="true">01</span>Documentation index</a><a href="/en/api.html"><span aria-hidden="true">02</span>API references</a><a href="/en/sdk.html"><span aria-hidden="true">03</span>SDK inventory</a><a href="/en/guides.html"><span aria-hidden="true">04</span>Guides</a><a href="/en/index.html"><span aria-hidden="true">05</span>Methodological corpus</a><a href="/en/experiments.html"><span aria-hidden="true">06</span>Experiments</a><a href="/en/releases.html"><span aria-hidden="true">07</span>Releases</a></nav></aside><div class="g6-spine__main"><main id="content" class="g6-frame g6-page" tabindex="-1"><section class="g6-hero g6-hero--compact"><div class="g6-hero__copy"><span class="g6-label">Studio / Fiche</span><h1 class="g6-display">calix — Arch package manager</h1><p class="g6-lede">Public project sheet · edition 2026-12-17 · evidence SOURCE-QUALIFIED</p></div></section><div class="g6-section"><article class="g6-prose"><p><strong>Role.</strong> One native desktop surface (GPUI) for every Arch package source: official repositories, AUR, Flatpak, AppImages, Cargo, NPM; Zig 0.16 engine.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public repository</strong></td>
+<td><a href="https://github.com/gnu6dotlive/calix">https://github.com/gnu6dotlive/calix</a></td>
+</tr>
+<tr>
+<td><strong>Upstream</strong></td>
+<td><a href="https://github.com/Seafoam-Labs/Shelly-ALPM">https://github.com/Seafoam-Labs/Shelly-ALPM</a></td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>GPL-3.0-only</td>
+</tr>
+<tr>
+<td><strong>Contract</strong></td>
+<td><code>AGENTS.md</code>, <code>docs/ci.md</code>, <code>docs/calix-architecture.md</code>, <code>docs/legacy-references.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-2">Scope</h2>
+<p>Rust frontend + GPUI 0.2, Zig 0.16 backend. Browse view (single ALPM/AUR search) and Installed view
+(every ecosystem in one table). Push gate: <code>scripts/verify</code> then <code>scripts/ci-replay</code> inside
+<code>archlinux:latest</code> from a clean export; <code>scripts/install-hooks</code> installs the pre-push hook.
+The gate compiles Rust once (<code>cargo test --release --locked</code> + <code>cargo build --release --locked</code>),
+builds the optional Flatpak backend and verifies Zig binary portability (base x86_64 CPU model, no
+instructions above it). GitHub CI <code>.github/workflows/ci.yml</code> and <code>dependencies.yml</code>; job pinned to
+an <code>archlinux:latest</code> date (Zig 0.17 breaks <code>build.zig</code>).</p>
+<h2 id="section-3">Documentation</h2>
+<ul>
+<li><code>README.md</code>, <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code></li>
+<li><code>docs/ci.md</code>, <code>docs/calix-architecture.md</code>, <code>docs/legacy-references.md</code>, <code>docs/isolated-builds.md</code>, <code>docs/release-notes.md</code></li>
+<li><code>docs/workstreams/</code>, <code>docs/gpui/</code>, <code>docs/media/</code></li>
+</ul>
+<h2 id="section-4">See also</h2>
+<ul>
+<li><a href="gnosix.html">gnosix — desktop shell</a></li>
+<li><a href="skwir.html">skwir — file manager</a></li>
+</ul>
+</article></div><section class="g6-notice"><span class="g6-label">Source <span aria-hidden="true">/</span> Provenance</span><div><p>Public sheet · SOURCE-QUALIFIED · GPL-3.0-only · 2026-12-17</p><p><a href="https://github.com/gnu6dotlive/calix" rel="noopener noreferrer">github.com/gnu6dotlive/calix ↗</a> · <a href="/registry/studio-catalog.json">Machine-readable registry ↗</a></p></div></section></main></div></div><footer class="g6-footer"><div class="g6-frame g6-footer__inner">
+<div class="g6-footer__org"><img src="/gnu6/identity/gnuinlabs-64.png" width="20" height="20" alt=""><span>gnu.in.labs · Montréal</span></div>
+<p>Draft study edition · not ratified · DOCS-HUB-01I-DRAFT · gnu6-design 4.2.1</p>
+<nav class="g6-footer__links" aria-label="Footer"><a href="https://gnu6.live/?lang=en">gnu6.live</a><a href="/en/governance.html">Governance</a><a href="/registry/source-catalog.json">Provenance</a><a href="https://github.com/tension-atoi">Code <span aria-hidden="true">↗</span></a></nav>
+</div></footer></body></html>

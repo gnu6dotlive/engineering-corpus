@@ -1,0 +1,78 @@
+<!doctype html><html lang="en" data-g6-domain="docs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111418"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F3ED">
+<title>skwir — file manager · gnu.in.labs</title><meta name="description" content="Role. Experimental Rust (GPUI) file manager: small core, everything else as plugins, drivable by humans, scripts and agents; skwir.org, app id org.skwir.skwir.">
+<meta property="og:type" content="website"><meta property="og:title" content="skwir — file manager · gnu.in.labs"><meta property="og:description" content="Role. Experimental Rust (GPUI) file manager: small core, everything else as plugins, drivable by humans, scripts and agents; skwir.org, app id org.skwir.skwir.">
+<meta property="og:image" content="https://docs.gnu6.live/gnu6/social/docs-og.png"><meta property="og:url" content="https://docs.gnu6.live/en/studio/skwir.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/gnu6/identity/gnuinlabs-64.png"><link rel="apple-touch-icon" href="/gnu6/identity/gnuinlabs-128.png">
+<link rel="stylesheet" href="/gnu6/gnu6.css?v=4.2.1"><link rel="stylesheet" href="/style.css?v=4.2.1"><link rel="stylesheet" href="/spine.css">
+<link rel="stylesheet" href="/context/context-menu.css?v=1.0.3"><link rel="stylesheet" href="/motion/g6-motion.css"><link rel="stylesheet" href="/motion/g6-site-nav.css">
+<script src="/motion/g6-motion.js"></script><script src="/motion/rig-data.js" defer></script><script src="/motion/identity-rig.js" defer></script><script src="/motion/g6-bar.js" defer></script><script src="/motion/g6-site-nav.js" defer></script>
+<script src="/spine-map.js" defer></script><script type="module" src="/context/context-adapter.js?v=1.0.3"></script><script src="/spine.js" defer></script>
+<link rel="alternate" hreflang="en" href="/en/studio/skwir.html"><link rel="alternate" hreflang="fr" href="/fr/studio/skwir.html"></head><body class="g6-site g6-site--docs"><a class="g6-skip" href="#content">Skip to content</a><header class="g6-sysbar"><div class="g6-frame g6-sysbar__inner">
+<div class="g6-site-motion" data-g6-site-nav>
+<button class="g6-bar__cube" type="button" aria-label="Open GNU6"><span class="g6-bar__rig" aria-hidden="true"><img class="g6-site-motion__fallback" src="/gnu6/identity/gnuinlabs-64.png" width="32" height="32" alt=""></span></button>
+<a class="g6-bar__title" href="/en/hub.html" aria-label="docs.gnu6.live"><span class="g6-tw">docs.gnu6.live</span></a>
+<span class="g6-site-motion__status" role="status" aria-live="polite"></span></div>
+<nav class="g6-sysnav" aria-label="Main navigation"><a href="https://gnu6.live/?lang=en" data-g6-nav-destination="live">Home</a><a href="/en/hub.html" aria-current="true">Docs</a><a href="https://gnu6.live/motion/index.html">Motion <span class="g6-ext" aria-hidden="true">↗</span></a><a href="https://github.com/tension-atoi">Code <span class="g6-ext" aria-hidden="true">↗</span></a></nav>
+<div class="g6-sysbar__end"><fieldset class="g6-site-motion-switch" data-g6-site-motion aria-label="Motion mode">
+<legend class="g6-visually-hidden">Motion mode</legend>
+<label>Animated<input type="radio" name="g6-site-mode" value="full" checked></label>
+<label>Off<input type="radio" name="g6-site-mode" value="off"></label>
+</fieldset><a class="g6-lang lang" href="/fr/studio/skwir.html" hreflang="fr" lang="fr" aria-label="Voir en français">FR</a>
+<a class="g6-action g6-action--portal" href="https://gnu6.live/login?lang=en">Portal</a>
+<details class="g6-sysmenu"><summary>Menu</summary><nav class="g6-sysmenu__panel" aria-label="Compact navigation"><a href="https://gnu6.live/?lang=en" data-g6-nav-destination="live"><span>Home</span><span aria-hidden="true">→</span></a><a href="/en/hub.html" aria-current="page"><span>Docs</span><span aria-hidden="true">→</span></a><a href="https://gnu6.live/motion/index.html"><span>Motion</span><span aria-hidden="true">↗</span></a><a href="https://github.com/tension-atoi"><span>Code</span><span aria-hidden="true">↗</span></a><a href="https://gnu6.live/login?lang=en"><span>Portal</span><span aria-hidden="true">→</span></a><a href="/fr/studio/skwir.html" hreflang="fr" lang="fr"><span>Voir en français</span><span aria-hidden="true">FR</span></a></nav></details></div>
+</div></header><div class="g6-spine__mobile-wrap"><button type="button" class="g6-spine__mobile" data-g6-spine-toggle aria-controls="gnu6-spine" aria-expanded="false">☰ Navigation</button></div><div class="g6-spine-shell"><aside class="g6-spine" id="gnu6-spine" aria-label="GNU6 and Docs navigation"><div class="g6-spine__header"><span class="g6-spine__brand">ESPACE / GNU6</span><div class="g6-spine__domains"><a href="https://gnu6.live/?lang=en">GNU6</a><a data-domain-active="true" href="/en/hub.html">Docs</a></div></div><div class="g6-spine__actions"><button type="button" class="g6-spine__control" data-g6-open-search>Search <kbd>/</kbd></button><button type="button" class="g6-spine__control" data-g6-open-atlas>Explore ▦</button></div><nav class="g6-spine__group" aria-label="Documentation paths"><span class="g6-spine__label">BROWSE</span><a href="/en/hub.html"><span aria-hidden="true">01</span>Documentation index</a><a href="/en/api.html"><span aria-hidden="true">02</span>API references</a><a href="/en/sdk.html"><span aria-hidden="true">03</span>SDK inventory</a><a href="/en/guides.html"><span aria-hidden="true">04</span>Guides</a><a href="/en/index.html"><span aria-hidden="true">05</span>Methodological corpus</a><a href="/en/experiments.html"><span aria-hidden="true">06</span>Experiments</a><a href="/en/releases.html"><span aria-hidden="true">07</span>Releases</a></nav></aside><div class="g6-spine__main"><main id="content" class="g6-frame g6-page" tabindex="-1"><section class="g6-hero g6-hero--compact"><div class="g6-hero__copy"><span class="g6-label">Studio / Fiche</span><h1 class="g6-display">skwir — file manager</h1><p class="g6-lede">Public project sheet · edition 2026-12-17 · evidence SOURCE-QUALIFIED</p></div></section><div class="g6-section"><article class="g6-prose"><p><strong>Role.</strong> Experimental Rust (GPUI) file manager: small core, everything else as plugins, drivable by humans, scripts and agents; <code>skwir.org</code>, app id <code>org.skwir.skwir</code>.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Site</strong></td>
+<td><a href="https://skwir.org">https://skwir.org</a></td>
+</tr>
+<tr>
+<td><strong>Public repository</strong></td>
+<td><a href="https://github.com/skwir-org/skwir">https://github.com/skwir-org/skwir</a></td>
+</tr>
+<tr>
+<td><strong>Published version</strong></td>
+<td>0.3.1 (2026-11-05), GitHub and three AUR bases</td>
+</tr>
+<tr>
+<td><strong>Contract</strong></td>
+<td><code>AGENTS.md</code>, <code>docs/PLAN.md</code>, <code>docs/STATUS-LOG.md</code>, <code>docs/adr/</code>, <code>justfile</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-2">Scope</h2>
+<p>Principles (ADR-000): always responsive (nothing blocking on the UI thread, everything streams and
+cancels), light (memory and startup budgeted), stateless and daemonless (a deletable cache), exploit
+the environment (thumbnails, icons, MIME, bookmarks, index), small core, ready for agents
+(data-driven commands, plans before applying, stable identity, provenance). Phases 0 to 4, 5a and
+6 pass their gates. Windows and macOS are packaged from Linux, never executed on their target.</p>
+<p>Local gates (<code>just</code>): <code>just ci-check</code>, <code>just release-check</code> before packaging, <code>just bench-check</code>
+(budgets). GitHub CI <code>.github/workflows/</code> (<code>ci.yml</code>, <code>full.yml</code>, <code>packages.yml</code>, <code>release.yml</code>).</p>
+<p>Open points: budgets exceeded at rest (103.8 MiB for 100; first image 147 ms for 150 ms); Phase 5b
+blocked for lack of a Mac/Windows machine; Maps/Notes gates not closed; hosted CI reduced to
+essentials.</p>
+<h2 id="section-3">Documentation</h2>
+<ul>
+<li><code>README.md</code>, <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code>, <code>CHANGELOG.md</code></li>
+<li><code>docs/PLAN.md</code>, <code>docs/STATUS-LOG.md</code>, <code>docs/adr/</code>, <code>docs/HELP-WANTED.md</code>, <code>docs/RELEASING.md</code></li>
+<li><code>justfile</code>, <code>flake.nix</code>, <code>tools/release/</code>, <code>tools/build/</code>, <code>tools/package/</code></li>
+</ul>
+<h2 id="section-4">See also</h2>
+<ul>
+<li><a href="calix.html">calix — Arch package manager</a></li>
+<li><a href="gnosix.html">gnosix — desktop shell</a></li>
+</ul>
+</article></div><section class="g6-notice"><span class="g6-label">Source <span aria-hidden="true">/</span> Provenance</span><div><p>Public sheet · SOURCE-QUALIFIED · Apache-2.0 · 2026-12-17</p><p><a href="https://github.com/skwir-org/skwir" rel="noopener noreferrer">github.com/skwir-org/skwir ↗</a> · <a href="/registry/studio-catalog.json">Machine-readable registry ↗</a></p></div></section></main></div></div><footer class="g6-footer"><div class="g6-frame g6-footer__inner">
+<div class="g6-footer__org"><img src="/gnu6/identity/gnuinlabs-64.png" width="20" height="20" alt=""><span>gnu.in.labs · Montréal</span></div>
+<p>Draft study edition · not ratified · DOCS-HUB-01I-DRAFT · gnu6-design 4.2.1</p>
+<nav class="g6-footer__links" aria-label="Footer"><a href="https://gnu6.live/?lang=en">gnu6.live</a><a href="/en/governance.html">Governance</a><a href="/registry/source-catalog.json">Provenance</a><a href="https://github.com/tension-atoi">Code <span aria-hidden="true">↗</span></a></nav>
+</div></footer></body></html>

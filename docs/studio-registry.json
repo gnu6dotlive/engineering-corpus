@@ -1,0 +1,78 @@
+{
+  "schema": "gnu6.studio.sheets.v1",
+  "edition": "2026-12-17",
+  "status": "draft",
+  "documents": [
+    {
+      "slug": "gnosix",
+      "repository": "https://github.com/gnu6dotlive/gnosix",
+      "license": "MIT",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "gnosix-ds",
+      "repository": "https://github.com/gnu6dotlive/gnosix.ds",
+      "license": "MIT",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "gnu6-live-site",
+      "repository": "https://github.com/tension-atoi/gnu6-live",
+      "site": "https://gnu6.live",
+      "license": null,
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "in-gnu6-moteur",
+      "repository": "https://github.com/gnu6dotlive/in.gnu6",
+      "license": "MIT",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "calix",
+      "repository": "https://github.com/gnu6dotlive/calix",
+      "upstream": "https://github.com/Seafoam-Labs/Shelly-ALPM",
+      "license": "GPL-3.0-only",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "skwir",
+      "repository": "https://github.com/skwir-org/skwir",
+      "site": "https://skwir.org",
+      "license": "Apache-2.0",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "gnostral-rs",
+      "repository": "https://github.com/gnu6dotlive/gnostral.rs",
+      "license": "MIT",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "prologue",
+      "repository": "https://github.com/gnu6dotlive/prologue",
+      "site": "https://gnu6dotlive.github.io/prologue/",
+      "license": null,
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "engineering-corpus",
+      "repository": "https://github.com/tension-atoi/engineering-corpus",
+      "site": "https://docs.gnu6.live",
+      "license": "MIT",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "blob-in",
+      "repository": null,
+      "license": "Proprietary",
+      "proof": "SOURCE-QUALIFIED"
+    },
+    {
+      "slug": "saemuelle-serif",
+      "repository": "https://github.com/tension-atoi/saemuelle-serif",
+      "license": "SIL OFL 1.1",
+      "proof": "SOURCE-QUALIFIED"
+    }
+  ]
+}

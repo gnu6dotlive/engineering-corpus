@@ -41,6 +41,13 @@ def check(root):
         if not ok: errors.append(message)
     docs, dist = root/'docs', root/'dist'
     catalog = json.loads((docs/'catalog.json').read_text())
+    studio = json.loads((docs/'studio-registry.json').read_text('utf-8'))
+    studio_links = set()
+    for d in studio['documents']:
+        for key in ('repository', 'site', 'upstream'):
+            if d.get(key):
+                u = urlsplit(d[key])
+                studio_links.add((u.scheme, u.netloc, u.path))
     units = [('chapters', x['id']) for x in catalog['chapters']] + [('labs', x) for x in catalog['labs']]
     identities = {}
     for directory, slug in units:
@@ -93,6 +100,8 @@ def check(root):
         expected.add(f'{lang}/experiments.html')
         expected.add(f'{lang}/challenges.html')
         expected.update((f'{lang}/sdk.html',f'{lang}/api.html'))
+        expected.add(f'{lang}/studio/index.html')
+        expected.update(f'{lang}/studio/{d["slug"]}.html' for d in studio['documents'])
         expected.update(f'{lang}/{directory}/{slug}.html' for directory,slug in units)
         expected.update(f'{lang}/{slug}.html' for slug in ('index','topologies','templates','governance','references'))
         for slug in ('index','governance','references'):
@@ -117,7 +126,7 @@ def check(root):
             if url.scheme or url.netloc:
                 if tag=='a' and key=='href' and ref in SYSTEM_LINKS:
                     continue  # ADR-0001: exact GNU6 system-bar links, identical on every page
-                require(tag=='a' and key=='href' and url.scheme=='https' and (rel.endswith('/references.html') or (rel.endswith('/api.html') and url.netloc=='github.com') or (rel.endswith('/guides/api-verification.html') and url.netloc=='github.com') or (rel.endswith('/challenges.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.endswith('/studies/cuda-05g.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.endswith('/studies/cuda-05h.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.startswith(('fr/projects/gnostral/','en/projects/gnostral/')) and url.netloc=='github.com' and url.path.startswith('/tension-atoi/gnostral.rs')) or (rel.startswith(('fr/projects/gnosix/','en/projects/gnosix/')) and url.netloc=='github.com' and url.path.startswith('/tension-atoi/gnosix'))), f'{rel} unexpected external reference {ref}')
+                require(tag=='a' and key=='href' and url.scheme=='https' and (rel.endswith('/references.html') or (rel.endswith('/api.html') and url.netloc=='github.com') or (rel.endswith('/guides/api-verification.html') and url.netloc=='github.com') or (rel.endswith('/challenges.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.endswith('/studies/cuda-05g.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.endswith('/studies/cuda-05h.html') and url.netloc=='github.com' and url.path.startswith('/tension-atoi/engineering-corpus')) or (rel.startswith(('fr/projects/gnostral/','en/projects/gnostral/')) and url.netloc=='github.com' and url.path.startswith('/tension-atoi/gnostral.rs')) or (rel.startswith(('fr/projects/gnosix/','en/projects/gnosix/')) and url.netloc=='github.com' and url.path.startswith('/tension-atoi/gnosix')) or (rel.startswith(('fr/studio/','en/studio/')) and (url.scheme, url.netloc, url.path) in studio_links)), f'{rel} unexpected external reference {ref}')
                 continue
             raw=unquote(url.path)
             target=(dist/raw.lstrip('/') if raw.startswith('/') else (dist/rel).parent/raw) if raw else dist/rel
