@@ -12,9 +12,9 @@
 
 ## Artefact
 
-'exports/gnu6-shell-documents.v1.json', schéma 'gnu6.corpus.semantic.v1', créé hors réseau depuis 18 documents sources réels (8 chapitres + index, FR et EN).
+'exports/gnu6-shell-documents.v1.json', schéma 'gnu6.corpus.semantic.v1', créé hors réseau depuis 24 documents sources réels (11 chapitres + index, FR et EN).
 
-Le bundle canonique dérivé `exports/gnu6-docs-content.v1.json` étend ce socle de 22 fiches studio bilingues (40 documents au total) sans modifier l'artefact de 18 documents ci-dessus. Chaque fiche studio conserve son identifiant, sa route `/{locale}/studio/{slug}`, sa source et son empreinte SHA-256.
+Le bundle canonique dérivé `exports/gnu6-docs-content.v1.json` étend ce socle de 22 fiches studio bilingues (46 documents au total). Chaque fiche studio conserve son identifiant, sa route `/{locale}/studio/{slug}`, sa source et son empreinte SHA-256.
 
 Chaque document est décrit par son identifiant, route interne, URL héritée, statut, source, SHA-256, ancres et arbre sémantique strictement validé. Aucun script, style, iframe, attribut événementiel ou lien javascript n'est accepté. Il s'agit de nœuds sémantiques et non de HTML exécutable.
 
@@ -25,6 +25,6 @@ Le consommateur doit verrouiller le SHA-256 exact de cet artefact et l'identité
 - L'export ne retire rien aux sources Markdown ni au générateur 'dist' existant.
 - Les URLs de 'docs.gnu6.live' restent indépendantes pendant la transition; aucune redirection n'est autorisée ici.
 - Les ancres historiques 'section-N' demeurent identiques.
-- Les 18 documents pilotes ne représentent pas l'ensemble des pages Docs; l'intégrateur doit refuser les pages non prises en charge.
+- Les 24 documents du corpus ne représentent pas l'ensemble des pages Docs; l'intégrateur doit refuser les pages non prises en charge.
 - Le shell persistant doit maintenir le même document navigateur, le même header et la même instance du cube entre ses propres routes.
 - Pas d'iframe, de voile d'écran, de copie manuelle de texte ou de modification des sémantiques de Gnosix.

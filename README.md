@@ -39,10 +39,11 @@ The `docs.gnu6.live` host is offline for now: the built hub is in [`dist/`](dist
 
 `docs/hub.json` is the editorial navigation index and
 `docs/source-registry.json` is the curated, pinned source manifest.
-`exports/gnu6-docs-content.v1.json` is the canonical content bundle: the 18
+`exports/gnu6-docs-content.v1.json` is the canonical content bundle: the 24
 corpus documents plus the 22 bilingual studio sheets, each with its source
-SHA-256 and semantic tree. The pilot shell export
-`exports/gnu6-shell-documents.v1.json` stays at 18 corpus documents.
+SHA-256 and semantic tree. The shell export
+`exports/gnu6-shell-documents.v1.json` carries 24 corpus documents (11 chapters
+and index, FR and EN).
 The API section references the experimental `gnostral.rs`
 `EngineProvider v0` Rust trait at an exact Git commit with source-file
 SHA-256, crate version `0.0.1` and `publish = false`. This is **not a
@@ -109,7 +110,7 @@ MIT for the original content and software in this repository (see [LICENSE](LICE
 
 ## CORPUS-01 study edition
 
-Eight proposed methods (EC-M01–08), three executable fictional labs (EC-L01–03),
+Eleven proposed methods (EC-M01–11), four executable fictional labs (EC-L01–04),
 FR/EN governance and source references. All methods remain draft; see the
 [editorial review](reviews/CORPUS-01-editorial.md) and [publication handoff](reviews/CORPUS-01-publication.md).
 The current edition is built into [`dist/`](dist/). The hub indexes SDKs, APIs, Guides and Releases as future areas only until public, versioned sources are qualified.

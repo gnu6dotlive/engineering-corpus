@@ -17,8 +17,8 @@ def main():
         k: v for k, v in persisted.items() if k != "source_commit"
     }
     assert manifest["schema"] == "gnu6.corpus.semantic.v1"
-    assert len(manifest["documents"]) == 18
-    assert len({item["route"] for item in manifest["documents"]}) == 18
+    assert len(manifest["documents"]) == 24
+    assert len({item["route"] for item in manifest["documents"]}) == 24
     for document in manifest["documents"]:
         assert document["anchors"][0] == "section-1"
         raw = (ROOT/document["source"]).read_bytes()

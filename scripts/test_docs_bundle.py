@@ -14,8 +14,8 @@ def main():
     registry = json.loads((ROOT / 'docs' / 'studio-registry.json').read_text('utf-8'))
     slugs = {doc['slug'] for doc in registry['documents']}
     assert len(slugs) == 11
-    expected = 18 + 2 * len(slugs)
-    assert expected == 40
+    expected = 24 + 2 * len(slugs)
+    assert expected == 46
     assert len(bundle['documents']) == expected
     assert {d['locale'] for d in bundle['documents']} == {'fr', 'en'}
     assert len({d['route'] for d in bundle['documents']}) == expected

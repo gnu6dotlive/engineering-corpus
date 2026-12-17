@@ -43,12 +43,25 @@
     {
       "id": "08-hygiene",
       "duration": 15
+    },
+    {
+      "id": "09-decision",
+      "duration": 14
+    },
+    {
+      "id": "10-publication",
+      "duration": 16
+    },
+    {
+      "id": "11-bilingual",
+      "duration": 14
     }
   ],
   "labs": [
     "01-change",
     "02-api",
-    "03-workspace"
+    "03-workspace",
+    "04-publication"
   ],
   "statuses": [
     "draft",

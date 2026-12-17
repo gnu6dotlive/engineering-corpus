@@ -83,7 +83,7 @@ def rail(locale,active):
     labs=[]
     for i,slug in enumerate(CATALOG['labs']):
         meta,_=unpack(DOCS/locale/'labs'/f'{slug}.md')
-        labs.append(link(f'{base}labs/{slug}.html','ABC'[i],meta['title']))
+        labs.append(link(f'{base}labs/{slug}.html','ABCD'[i],meta['title']))
     studies=[]
     for slug in STUDIES:
         meta,_=unpack(DOCS/locale/'studies'/f'{slug}.md')
@@ -165,11 +165,11 @@ def corpus_ledger(locale):
     labs=[]
     for i,slug in enumerate(CATALOG['labs']):
         m,_=unpack(DOCS/locale/'labs'/f'{slug}.md')
-        labs.append(f'<li class="g6-ledger__row"><div class="g6-ledger__item"><span class="g6-ledger__rail" aria-hidden="true"></span><span class="g6-ledger__index">{"ABC"[i]}</span>'
+        labs.append(f'<li class="g6-ledger__row"><div class="g6-ledger__item"><span class="g6-ledger__rail" aria-hidden="true"></span><span class="g6-ledger__index">{"ABCD"[i]}</span>'
                     f'<div class="g6-ledger__main"><span class="g6-ledger__title"><a href="/{locale}/labs/{slug}.html">{escape(m["title"])}</a></span><span class="g6-ledger__desc">{escape(m["method_id"])}</span></div>'
                     f'<span class="g6-ledger__meta"><span class="g6-num">{m["duration"]} min</span></span><span class="g6-ledger__arrow" aria-hidden="true">→</span></div></li>')
     head=lambda t,n: f'<div class="g6-section__head"><div><span class="g6-label">{n}</span><h2>{t}</h2></div></div>'
-    return (f'<section class="g6-section">{head("Parcours d’étude" if locale=="fr" else "Study curriculum", "8 × "+("CHAPITRES" if locale=="fr" else "CHAPTERS"))}<ol class="g6-ledger g6-ledger--compact g6-enter">{"".join(rows)}</ol></section>'
+    return (f'<section class="g6-section">{head("Parcours d’étude" if locale=="fr" else "Study curriculum", f"{len(CATALOG['chapters'])} × "+("CHAPITRES" if locale=="fr" else "CHAPTERS"))}<ol class="g6-ledger g6-ledger--compact g6-enter">{"".join(rows)}</ol></section>'
             f'<section class="g6-section">{head("Ateliers exécutables" if locale=="fr" else "Runnable labs", str(len(labs))+" × "+("ATELIERS" if locale=="fr" else "LABS"))}<ol class="g6-ledger g6-ledger--compact">{"".join(labs)}</ol></section>')
 
 
@@ -179,13 +179,13 @@ def home_hero(locale):
         sub='Une méthode qui se démontre. Le premier parcours explore les pratiques d’ingénierie : contrats, frontières d’autorité, preuves, documentation et livraison. D’autres domaines et formats d’apprentissage pourront s’y ajouter.'
         start='Commencer le parcours'
         topology_lbl='Explorer les topologies'
-        cards=['8 chapitres',f"{len(CATALOG['labs'])} ateliers",'6 modèles','0 service distant requis']
+        cards=[f"{len(CATALOG['chapters'])} chapitres",f"{len(CATALOG['labs'])} ateliers",'6 modèles','0 service distant requis']
     else:
         label='Open corpus · bilingual · local-first'
         sub='A methodology you can prove. The first learning path covers engineering practice: contracts, authority boundaries, evidence, documentation and delivery. Future editions may welcome other fields and learning formats.'
         start='Start the curriculum'
         topology_lbl='Explore topologies'
-        cards=['8 chapters',f"{len(CATALOG['labs'])} labs",'6 templates','0 required remote services']
+        cards=[f"{len(CATALOG['chapters'])} chapters",f"{len(CATALOG['labs'])} labs",'6 templates','0 required remote services']
     stat=''.join(f'<dt>{escape(" ".join(a.split(" ")[1:]))}</dt><dd class="g6-num">{escape(a.split(" ")[0])}</dd>' for a in cards)
     return (f'<div class="g6-corpus-hero"><span class="g6-label">{label}</span><h1 class="g6-display">{escape(CORPUS_NAME)}</h1><p class="g6-lede">{escape(sub)}</p>'
             f'<div class="g6-hero__actions"><a class="g6-action" href="/{locale}/chapters/01-mandate.html">{start} <span class="g6-action__arrow" aria-hidden="true">→</span></a>'
