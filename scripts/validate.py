@@ -63,7 +63,7 @@ def check(root):
                 require(meta.get('classification') in ('proposed-principle','recommendation','external-standard','ratified-decision'), f'{path} invalid classification')
                 require(isinstance(meta.get('duration'), int) and meta['duration'] > 0, f'{path} invalid duration')
                 require(meta.get('category') == ('core' if directory=='chapters' else 'lab'), f'{path} invalid category')
-                require(meta.get('id') == (slug if directory=='chapters' else 'lab-'+{'01-change':'change','02-api':'api','03-workspace':'workspace'}[slug]), f'{path} wrong identity')
+                require(meta.get('id') == (slug if directory=='chapters' else 'lab-'+slug.split('-',1)[1]), f'{path} wrong identity')
                 for key in ('prerequisites','artifacts','success_criteria','references'):
                     require(isinstance(meta.get(key),list) and bool(meta[key]) and all(isinstance(v,str) and v for v in meta[key]), f'{path} invalid {key}')
                 require(body.count('```') % 2 == 0, f'{path} unbalanced fences')

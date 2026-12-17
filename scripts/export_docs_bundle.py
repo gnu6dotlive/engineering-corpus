@@ -19,8 +19,8 @@ def make_bundle():
         new.pop('legacy_route')
         entries.append(new)
     studio = json.loads((ROOT / 'docs' / 'studio-registry.json').read_text('utf-8'))
-    expected = 18 + 2 * len(studio['documents'])
-    assert len(entries) == expected == 40 and len({d['route'] for d in entries}) == expected
+    expected = 24 + 2 * len(studio['documents'])
+    assert len(entries) == expected == 46 and len({d['route'] for d in entries}) == expected
     assert sum(d['kind'] == 'studio' for d in entries) == 2 * len(studio['documents'])
     return {
         'schema': 'gnu6.docs.content.v1',

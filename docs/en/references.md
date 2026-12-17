@@ -43,3 +43,35 @@ Normative accessibility reference; this corpus makes no conformance certificatio
 Classification: `recommendation`. [Diátaxis](https://diataxis.fr/).
 
 Documentation framework, not an external engineering standard.
+
+<h2 id="decision-journal">Decision journal</h2>
+
+Classification: `recommendation`. A dated journal keeps the owner, scope, evidence and limit of a decision. A revoked entry does not erase the original entry.
+
+<h2 id="reversibility">Reversibility</h2>
+
+Classification: `proposed-principle`. A reversible action names its fallback artifact before it is applied. No fallback requires separate explicit authority.
+
+<h2 id="canonical-origin">Canonical origin</h2>
+
+Classification: `recommendation`. The canonical host prevails in case of divergence; a mirror distributes the same source without creating a second editorial authority.
+
+<h2 id="artifact-hash">Artifact hash</h2>
+
+Classification: `tool-reference`. A hash pins exact bytes; it must be paired with a named source revision to identify an edition.
+
+<h2 id="mirror">Publication mirror</h2>
+
+Classification: `recommendation`. A mirror makes a source accessible; it authorizes neither editorial change nor deployment.
+
+<h2 id="locale-parity">Locale parity</h2>
+
+Classification: `proposed-principle`. Locked fields are equal across languages; prose may differ without changing the authority of the document.
+
+<h2 id="semantic-bundle">Semantic bundle</h2>
+
+Classification: `recommendation`. A deterministic export carries only approved nodes and attributes, never executable HTML.
+
+<h2 id="fail-closed">Fail closed</h2>
+
+Classification: `proposed-principle`. A consumer refuses the whole artifact on any hash, revision or inventory divergence instead of silently repairing it.
