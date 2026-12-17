@@ -27,6 +27,21 @@ Gates : `just build`, `just check`, `just verify`, `just check-negative`, `just 
 revues et expériences versionnées dans `research/`, `reviews/`, `evidence/`, `experiments/` ;
 export PDF dans `exports/` ; déploiement dans `deployment/` et `DEPLOYMENT.md`.
 
+## Architecture et interfaces
+
+- Sources Markdown FR/EN sous `docs/`, catalogue `docs/catalog.json`, hub `docs/hub.json`, registres machine `docs/*.json`.
+- Build déterministe hors ligne (`scripts/build.py`) ; gates `just build`, `just check`, `just verify`, `just check-negative`, `just labs`.
+- Deux bundles sémantiques : `exports/gnu6-shell-documents.v1.json` (corpus) et `exports/gnu6-docs-content.v1.json` (corpus + fiches studio).
+- Progression d'étude stockée uniquement dans le navigateur ; pas de compte, pas de télémétrie.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| 11 chapitres, 6 ateliers exécutables, 11 fiches studio FR/EN | Standard non adopté : `DRAFT / ADOPTION_PENDING` |
+| Bundle canonique à 46 documents, empreinte vérifiée | Hôte `docs.gnu6.live` déclaré hors ligne |
+| Contrôles négatifs du checker et du consommateur | Aucun SDK distribué ni API de production |
+
 ## Documentation
 
 - `README.md`, `METHOD.md`, `CONTRIBUTING.md`

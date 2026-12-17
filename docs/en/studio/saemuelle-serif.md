@@ -22,6 +22,21 @@ generation and specimen tools in `outils/` (`affiche.py`, `duo.py`, `inspecter.p
 `specimen.py`, `verifier.py`), trials and studies in `essais/`, `etude/`, posters and specimens in
 `docs/`. Open points: a few still-rough glyphs are acknowledged (see README).
 
+## Architecture and interfaces
+
+- Two typefaces: **Sæmuelle Serif Titre** (headlines and logos) and **Sæmuelle Serif Texte** (paragraphs and prices).
+- Drawn in code with a simulated broad nib held at an angle; source under `source/`.
+- Tools: `affiche.py`, `duo.py`, `inspecter.py`, `planche.py`, `specimen.py`, `verifier.py`.
+- `.ttf` and `.woff2` distribution under `fonts/`, SIL OFL 1.1 licence (`OFL.txt`).
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| Version 2.010; old ligatures `ct`, `st`, `Th` as conditional `dlig` | A few still-rough glyphs accepted |
+| Specimens and studies under `docs/`, `etude/`, `essais/` | No universal typographic coverage claimed |
+| OFL 1.1 licence and generation chain under `outils/` | — |
+
 ## Documentation
 
 - `README.md`, `CHANGELOG.md`, `OFL.txt`

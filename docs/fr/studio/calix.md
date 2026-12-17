@@ -25,6 +25,21 @@ construit le backend Flatpak optionnel et vérifie la portabilité des binaires 
 de base, pas d'instructions au-dessus). CI GitHub `.github/workflows/ci.yml` et `dependencies.yml` ;
 job épinglé sur une date d'`archlinux:latest` (Zig 0.17 casse `build.zig`).
 
+## Architecture et interfaces
+
+- Frontend Rust + GPUI 0.2 ; backend Zig 0.16.
+- Deux vues : **Browse** (recherche unique ALPM/AUR) et **Installed** (toutes les sources dans une table).
+- Sources couvertes : dépôts officiels Arch, AUR, Flatpak, AppImages, Cargo, NPM.
+- Gate de push : `scripts/verify` puis `scripts/ci-replay` dans `archlinux:latest` depuis un export propre ; hook pre-push via `scripts/install-hooks`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Compilation Rust (`cargo test --release --locked`, `cargo build --release --locked`) | Job épinglé sur une date d'image : Zig 0.17 casse `build.zig` |
+| Backend Flatpak optionnel construit par le gate | Portabilité au-delà du modèle CPU x86_64 de base non vérifiée |
+| Portabilité des binaires Zig sur le modèle de base | — |
+
 ## Documentation
 
 - `README.md`, `AGENTS.md`, `CONTRIBUTING.md`

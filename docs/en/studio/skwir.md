@@ -30,6 +30,21 @@ Open points: budgets exceeded at rest (103.8 MiB for 100; first image 147 ms for
 blocked for lack of a Mac/Windows machine; Maps/Notes gates not closed; hosted CI reduced to
 essentials.
 
+## Architecture and interfaces
+
+- Rust/GPUI file manager: small core, everything else in plugins; drivable by humans, scripts and agents.
+- ADR-000 principles: always responsive, lightweight, stateless and daemonless, exploits the environment, small core, agent-ready.
+- Local gates: `just ci-check`, `just release-check`, `just bench-check`; GitHub CI `ci.yml`, `full.yml`, `packages.yml`, `release.yml`.
+- Windows and macOS packaging from Linux.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| Version 0.3.1 (2026-11-05), GitHub and three AUR bases | Budgets exceeded at rest (103.8 MiB for 100; first image 147 ms for 150 ms) |
+| Phases 0–4, 5a and 6 pass their gates | Phase 5b blocked without Mac/Windows |
+| Build, release and budget gates | Maps and Notes view gates not closed; hosted CI reduced to essentials |
+
 ## Documentation
 
 - `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CHANGELOG.md`

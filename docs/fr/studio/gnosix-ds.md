@@ -22,6 +22,21 @@ locales (`tools.ci`). Le sens portable est autoritaire : chaque cible dit ce qu'
 idiome. Les tokens web (`profiles/web/tokens.css`) sont la source du rendu de la documentation du
 studio.
 
+## Architecture et interfaces
+
+- Quatre étages : règles (`core/rules.json`, 30 obligations), tokens, rôles sémantiques, composants.
+- Le sens portable est autoritaire : chaque cible (web, Compose, GPUI) dit ce qu'il vaut dans son idiome.
+- Les tokens web (`profiles/web/tokens.css`) sont la source du rendu de la documentation du studio.
+- 37 gates locales via `tools.ci`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| 37 gates locales, contrat `core/rules.json` | Aucune certification d'accessibilité revendiquée |
+| Version v4.6.0 et changelog public | Les cibles déclarent chacune leur idiome : pas de rendu unique imposé |
+| Tokens web consommés par la documentation du studio | — |
+
 ## Documentation
 
 - `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `ROADMAP.md`

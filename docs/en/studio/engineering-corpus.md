@@ -27,6 +27,21 @@ Gates: `just build`, `just check`, `just verify`, `just check-negative`, `just l
 reviews and experiments versioned in `research/`, `reviews/`, `evidence/`, `experiments/`; PDF
 export in `exports/`; deployment in `deployment/` and `DEPLOYMENT.md`.
 
+## Architecture and interfaces
+
+- FR/EN Markdown sources under `docs/`, catalogue `docs/catalog.json`, hub `docs/hub.json`, machine registries `docs/*.json`.
+- Deterministic offline build (`scripts/build.py`); gates `just build`, `just check`, `just verify`, `just check-negative`, `just labs`.
+- Two semantic bundles: `exports/gnu6-shell-documents.v1.json` (corpus) and `exports/gnu6-docs-content.v1.json` (corpus + studio sheets).
+- Study progress stored only in the browser; no account, no telemetry.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| 11 chapters, 6 runnable labs, 11 FR/EN studio sheets | Not an adopted standard: `DRAFT / ADOPTION_PENDING` |
+| Canonical bundle at 46 documents, verified hash | `docs.gnu6.live` host declared offline |
+| Negative controls of the checker and consumer | No distributed SDK or production API |
+
 ## Documentation
 
 - `README.md`, `METHOD.md`, `CONTRIBUTING.md`

@@ -28,6 +28,21 @@ captures, close). Evidence in `evidence/` (traces, logs, captures, `run.json` wi
 Open points: qualified/unqualified gates listed in the integration spine; external evidence to
 archive per the README.
 
+## Architecture and interfaces
+
+- Rust Wayland/Hyprland surface (`winit`, `wgpu`, `egui`): the blob.in runtime computes frames, the surface displays them.
+- `BLOB-FRAME-v1` contract: Unix `SOCK_SEQPACKET`, sealed memfd transmitted through `SCM_RIGHTS`.
+- The viewport computes no geometry; only control outlines are local and can be hidden with `G`.
+- "Lit" mode is 2D shading derived from normals, not 3D rendering.
+
+## What is verified and what remains open
+
+| Verified | Still open |
+|---|---|
+| `blob-frame`, `blob-frame-testserver`, `showcase` crates and their roles | Qualified/unqualified gates listed in the integration spine |
+| Isolated test server with test patterns and 19 injectable faults | External evidence still to archive per the README |
+| E2E `scripts/e2e_hyprland.py` on a real window | No public repository to date |
+
 ## Documentation
 
 - `README.md`, `docs/PROGRAM-INTEGRATION-SPINE-20261012.md`

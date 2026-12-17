@@ -22,6 +22,21 @@ outils de génération et de planches dans `outils/` (`affiche.py`, `duo.py`, `i
 `planche.py`, `specimen.py`, `verifier.py`), essais et études dans `essais/`, `etude/`, affiches et
 specimens dans `docs/`. Points ouverts : quelques caractères encore bruts sont assumés (cf. README).
 
+## Architecture et interfaces
+
+- Deux polices : **Sæmuelle Serif Titre** (titres et logos) et **Sæmuelle Serif Texte** (paragraphes et prix).
+- Dessinées en code avec une plume large simulée tenue en biais ; source dans `source/`.
+- Outils : `affiche.py`, `duo.py`, `inspecter.py`, `planche.py`, `specimen.py`, `verifier.py`.
+- Distribution `.ttf` et `.woff2` dans `fonts/`, licence SIL OFL 1.1 (`OFL.txt`).
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Version 2.010 ; ligatures anciennes `ct`, `st`, `Th` en `dlig` conditionnelles | Quelques caractères encore bruts assumés |
+| Planches, specimens et études dans `docs/`, `etude/`, `essais/` | Aucune couverture typographique universelle revendiquée |
+| Licence OFL 1.1 et chaîne de génération dans `outils/` | — |
+
 ## Documentation
 
 - `README.md`, `CHANGELOG.md`, `OFL.txt`

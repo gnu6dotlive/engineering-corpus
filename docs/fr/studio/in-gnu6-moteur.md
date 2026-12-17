@@ -28,6 +28,21 @@ Gates : `npm run check` (format, lint, typecheck, tests), `npm run test:browser`
 Points ouverts : **CP03 HYBRID-60 OPEN** (latence entrée-à-photon, audit, gates non clos) ; pas d'API
 publique stable ni de publication npm.
 
+## Architecture et interfaces
+
+- Noyau TypeScript headless : scène partagée, relations, hiérarchies, coordonnées, contraintes, temps déterministe, dynamique, observations reproductibles.
+- Les renderers observent et projettent ; les produits gardent leurs intentions métier ; renderer navigateur de référence PixiJS/WebGL.
+- Contrats : `contracts/TRONC_COMMUN.md`, `CONTRACT.md`, `QUESTLOG.md`.
+- Gates : `npm run check` (format, lint, typecheck, tests), `npm run test:browser`, `npm run test:performance`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Noyau MQ-00→MQ-15 ratifié pour le mandat documenté | CP03 HYBRID-60 OPEN (latence entrée-à-photon, audit, gates non clos) |
+| Renderer navigateur PixiJS/WebGL de référence | Vulkan natif en recherche (GPU-05, preuves locales partielles) |
+| Gates check, browser et performance | Pas d'API publique stable ni de publication npm |
+
 ## Documentation
 
 - `README.md`, `AGENTS.md`, `CONTRACT.md`, `QUESTLOG.md`

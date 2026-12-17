@@ -26,6 +26,21 @@ sous `receipts/`.
 
 Gates : `npm run check`, `npm run build` ; tests dans `tests/`.
 
+## Architecture et interfaces
+
+- Application statique (`app.html`, `index.html`, `assets/`, `src/`, `tests/`, `tools/`) et pages thématiques : `gnosix.html`, `gnosix-ds.html`, `gnostral.html`, `calix.html`, `ingnu6.html`, `blob-in.html`, `comprendre.html`, `methode.html`, `parcours.html`, `chronologie.html`, `verifier.html`.
+- Version anglaise sous `en/`, exports PDF sous `exports/`, reçus de vérification sous `receipts/`.
+- Instantané éditorial daté (tag `2026-10-29`) ; les dépôts publics font foi en cas de divergence.
+- Gates : `npm run check`, `npm run build`.
+
+## Ce qui est vérifié et ce qui reste ouvert
+
+| Vérifié | Reste ouvert |
+|---|---|
+| Instantané daté, pages FR/EN, exports PDF et reçus | Ne suit pas les projets en continu |
+| Application statique sans dépendance de build distante | Les faits peuvent diverger des dépôts depuis l'instantané |
+| Quatre dépôts expliqués sans jargon | — |
+
 ## Documentation
 
 - `README.md`, `docs/COQUILLE.md`, `package.json`
