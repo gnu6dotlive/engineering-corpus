@@ -31,6 +31,18 @@ an `archlinux:latest` date (Zig 0.17 breaks `build.zig`).
 - `docs/ci.md`, `docs/calix-architecture.md`, `docs/legacy-references.md`, `docs/isolated-builds.md`, `docs/release-notes.md`
 - `docs/workstreams/`, `docs/gpui/`, `docs/media/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | GPUI 0.2 frontend and Zig 0.16 backend verified from a clean export before push. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `AGENTS.md`, `docs/ci.md`, `docs/calix-architecture.md` and `docs/isolated-builds.md`.
+- **Gate.** `scripts/verify` then `scripts/ci-replay` in a dated image; `scripts/install-hooks` installs the pre-push hook.
+- **Limit.** The hosted job is pinned to an image date: Zig 0.17 breaks `build.zig`. Portability is checked on the baseline x86_64 CPU model, not beyond.
+
 ## See also
 
 - [gnosix — desktop shell](gnosix.html)

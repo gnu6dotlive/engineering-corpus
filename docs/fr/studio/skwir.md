@@ -35,6 +35,18 @@ Phase 5b bloquée faute de Mac/Windows ; gates des Maps/Notes non clos ; CI héb
 - `docs/PLAN.md`, `docs/STATUS-LOG.md`, `docs/adr/`, `docs/HELP-WANTED.md`, `docs/RELEASING.md`
 - `justfile`, `flake.nix`, `tools/release/`, `tools/build/`, `tools/package/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Phases 0 à 4, 5a et 6 passent leurs gates ; Windows et macOS sont packagés depuis Linux. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `docs/PLAN.md`, `docs/STATUS-LOG.md`, `docs/adr/` et `justfile`.
+- **Gates.** `just ci-check`, `just release-check` avant packaging, `just bench-check` pour les budgets.
+- **Limite.** Budgets dépassés au repos ; Phase 5b bloquée faute de matériel cible ; gates des vues Maps et Notes non clos.
+
 ## Voir aussi
 
 - [calix — gestionnaire de paquets Arch](calix.html)

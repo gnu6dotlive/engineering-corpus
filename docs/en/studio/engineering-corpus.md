@@ -33,6 +33,18 @@ export in `exports/`; deployment in `deployment/` and `DEPLOYMENT.md`.
 - `docs/` (contracts, experiments, diagrams, evidence)
 - `research/`, `reviews/`, `evidence/`, `exports/`, `deployment/`, `ops/federation/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | Curriculum expanded to 11 chapters and 4 labs; canonical bundle at 46 documents. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `METHOD.md`, `docs/DOCS-SPLIT-01-ARCHITECTURE.md`, `exports/` and `evidence/`.
+- **Gates.** `just build`, `just check`, `just verify`, `just check-negative`, `just labs`.
+- **Limit.** DRAFT / ADOPTION_PENDING edition: neither adopted standard nor certification. The `docs.gnu6.live` host is declared offline; the build remains readable under `dist/`.
+
 ## See also
 
 - [gnu6.live — the public site](gnu6-live-site.html)

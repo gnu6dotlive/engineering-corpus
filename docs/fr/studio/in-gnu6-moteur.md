@@ -33,6 +33,18 @@ publique stable ni de publication npm.
 - `README.md`, `AGENTS.md`, `CONTRACT.md`, `QUESTLOG.md`
 - `contracts/TRONC_COMMUN.md`, `docs/`, `docs/evidence/`, `experiments/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Noyau MQ-00→MQ-15 ratifié pour le mandat documenté ; renderer navigateur PixiJS/WebGL de référence. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `CONTRACT.md`, `QUESTLOG.md` et `contracts/TRONC_COMMUN.md`.
+- **Gates.** `npm run check`, `npm run test:browser`, `npm run test:performance`.
+- **Limite.** CP03 HYBRID-60 reste OPEN ; pas d’API publique stable ni de publication npm. Le renderer Vulkan est en recherche avec des preuves locales partielles.
+
 ## Voir aussi
 
 - [gnosix — coquille de bureau](gnosix.html)

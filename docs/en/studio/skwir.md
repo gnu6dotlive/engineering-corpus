@@ -36,6 +36,18 @@ essentials.
 - `docs/PLAN.md`, `docs/STATUS-LOG.md`, `docs/adr/`, `docs/HELP-WANTED.md`, `docs/RELEASING.md`
 - `justfile`, `flake.nix`, `tools/release/`, `tools/build/`, `tools/package/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | Phases 0–4, 5a and 6 pass their gates; Windows and macOS are packaged from Linux. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `docs/PLAN.md`, `docs/STATUS-LOG.md`, `docs/adr/` and `justfile`.
+- **Gates.** `just ci-check`, `just release-check` before packaging, `just bench-check` for budgets.
+- **Limit.** Budgets exceeded at rest; Phase 5b blocked without target hardware; Maps and Notes views gates not closed.
+
 ## See also
 
 - [calix — Arch package manager](calix.html)

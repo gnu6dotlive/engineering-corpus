@@ -27,6 +27,19 @@ studio.
 - `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `ROADMAP.md`
 - `docs/`, `core/`, `profiles/`, `ci/GATES.md`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-13 | Version 4.2.1 déclarée comme système honoré par les consommateurs. |
+| 2026-12-17 | Les tokens web servent de source au rendu de la documentation du studio. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `core/rules.json`, `profiles/web/tokens.css` et `ci/GATES.md`.
+- **Gate.** 37 gates locales via `tools.ci`.
+- **Limite.** Le sens portable est autoritaire, mais chaque cible dit ce qu’elle vaut dans son idiome ; aucune certification d’accessibilité n’est revendiquée.
+
 ## Voir aussi
 
 - [gnosix — coquille de bureau](gnosix.html)

@@ -61,7 +61,32 @@ provisioning du profil personnel par défaut <code>SOURCE-QUALIFIED</code> ; han
 <li><code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>AUTHORITY.md</code> (description produit)</li>
 <li><code>docs/status/STATUS.md</code> (frontière des claims), <code>AGENTS.md</code>, <code>NAMING.md</code>, <code>contracts/</code></li>
 </ul>
-<h2 id="section-4">Voir aussi</h2>
+<h2 id="section-4">Historique daté</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Date</th>
+<th>Fait public</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11</td>
+<td>Première release expérimentale 26.11 « Ardoise ».</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Frontière des affirmations maintenue dans <code>docs/status/STATUS.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">Preuves et limites</h2>
+<ul>
+<li><strong>Classe.</strong> SOURCE-QUALIFIED : faits lus dans <code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>AUTHORITY.md</code> et <code>docs/status/STATUS.md</code>.</li>
+<li><strong>Gate.</strong> <code>cargo xtask ci</code> est hermétique ; <code>cargo xtask verify</code> touche l’hôte et reste dans un cadre autorisé.</li>
+<li><strong>Limite.</strong> Release expérimentale, pas une certification. L’acceptation complète reste ouverte et la lisibilité lecteur d’écran n’est pas revendiquée.</li>
+</ul>
+<h2 id="section-6">Voir aussi</h2>
 <ul>
 <li><a href="gnosix-ds.html">gnosix.ds — design system portable</a></li>
 <li><a href="gnu6-live-site.html">gnu6.live — le site public</a></li>

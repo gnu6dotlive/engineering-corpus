@@ -31,6 +31,18 @@ Gates: `npm run check`, `npm run build`; tests in `tests/`.
 - `README.md`, `docs/COQUILLE.md`, `package.json`
 - `contenu/`, `edition/`, `exports/`, `receipts/`, `tools/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | Dated editorial snapshot, English version under `en/`, PDF exports under `exports/`. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `docs/COQUILLE.md`, `contenu/`, `edition/` and `receipts/`.
+- **Gates.** `npm run check` and `npm run build`; tests under `tests/`.
+- **Limit.** This folder does not track projects continuously; public repositories prevail in case of divergence.
+
 ## See also
 
 - [gnosix — desktop shell](gnosix.html)

@@ -27,6 +27,18 @@ generation and specimen tools in `outils/` (`affiche.py`, `duo.py`, `inspecter.p
 - `README.md`, `CHANGELOG.md`, `OFL.txt`
 - `docs/`, `etude/`, `essais/`, `fonts/`, `source/`, `outils/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | `.ttf` and `.woff2` distribution under OFL 1.1; specimens under `docs/`. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `CHANGELOG.md`, `OFL.txt`, `etude/` and `essais/`.
+- **Pipeline.** Source under `source/`; generation and specimen tools under `outils/`.
+- **Limit.** A few still-rough glyphs are accepted; no universal typographic coverage is claimed.
+
 ## See also
 
 - [gnosix.ds — portable design system](gnosix-ds.html)

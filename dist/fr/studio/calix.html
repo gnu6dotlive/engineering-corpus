@@ -63,7 +63,28 @@ job épinglé sur une date d'<code>archlinux:latest</code> (Zig 0.17 casse <code
 <li><code>docs/ci.md</code>, <code>docs/calix-architecture.md</code>, <code>docs/legacy-references.md</code>, <code>docs/isolated-builds.md</code>, <code>docs/release-notes.md</code></li>
 <li><code>docs/workstreams/</code>, <code>docs/gpui/</code>, <code>docs/media/</code></li>
 </ul>
-<h2 id="section-4">Voir aussi</h2>
+<h2 id="section-4">Historique daté</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Date</th>
+<th>Fait public</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-17</td>
+<td>Frontend GPUI 0.2 et backend Zig 0.16 vérifiés par un export propre avant push.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">Preuves et limites</h2>
+<ul>
+<li><strong>Classe.</strong> SOURCE-QUALIFIED : faits lus dans <code>README.md</code>, <code>AGENTS.md</code>, <code>docs/ci.md</code>, <code>docs/calix-architecture.md</code> et <code>docs/isolated-builds.md</code>.</li>
+<li><strong>Gate.</strong> <code>scripts/verify</code> puis <code>scripts/ci-replay</code> dans une image datée ; <code>scripts/install-hooks</code> installe le hook pre-push.</li>
+<li><strong>Limite.</strong> Le job hébergé est épinglé sur une date d’image : Zig 0.17 casse <code>build.zig</code>. La portabilité est vérifiée sur le modèle CPU x86_64 de base, pas au-delà.</li>
+</ul>
+<h2 id="section-6">Voir aussi</h2>
 <ul>
 <li><a href="gnosix.html">gnosix — coquille de bureau</a></li>
 <li><a href="skwir.html">skwir — gestionnaire de fichiers</a></li>

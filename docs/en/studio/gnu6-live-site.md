@@ -32,6 +32,18 @@ present in the public edge, 502 response until the `in-gnu6-live` stack is start
 - `docs/MAINTENANCE_GUIDE.md`, `docs/navigation-ledger.json`
 - `contracts/motion/`, `deploy/lab/`, `deploy/production/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | Bilingual static site served under `/fr/` and `/en/`, with no database or session. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `content/registry.yaml`, `docs/PUBLIC_CLAIM_LEDGER.md` and `docs/architecture/`.
+- **Gate.** No application runtime, no dynamic evaluation and no file or shell access from the site.
+- **Limit.** The public portal is not deployed; no availability is guaranteed and the retired application history is not published.
+
 ## See also
 
 - [gnosix — desktop shell](gnosix.html)
