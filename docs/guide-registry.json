@@ -7,10 +7,10 @@
       "kind": "guide",
       "owner": "engineering-corpus — tension-atoi",
       "source_repository": "https://github.com/tension-atoi/engineering-corpus",
-      "source_ref": "9edf055d14716ef9f42c2bed80b01848d7318673",
+      "source_ref": "f46131882f7dde4b2cd8190e20b2427085457979",
       "lifecycle": "draft",
       "distribution": "published teaching content; not a released SDK",
-      "last_verified": "2026-10-08",
+      "last_verified": "2026-12-17",
       "locale": [
         "fr",
         "en"
@@ -28,8 +28,8 @@
         "en": "Local RED/GREEN trial on fictional symbols, followed by explicit evidence limits."
       },
       "source_paths": {
-        "docs/fr/labs/02-api.md": "7d51ecbd688614595838055ac83fa6bab18ca9dde828d8e55cf50da5fe795369",
-        "docs/en/labs/02-api.md": "5567bc7be94cc503de96c6f4a4dad57b221046fced5b276e95d6f4a2e9851176",
+        "docs/fr/labs/02-api.md": "a8749026d46d40617a197116453d6fc074e0945bc92e7811177eafd5c989b343",
+        "docs/en/labs/02-api.md": "170acbc05c9fbc75ebd3485bc40866e3e54180183cd7f360a47fb23934a87701",
         "examples/api_lab.py": "ec71ab2068cf7c405621a035bed47dba1f9809393c478334256ccd06244591f8",
         "scripts/test_labs.py": "d627986a702a4337297c8c0c4f21c2061119a70da4e88a7e43044d32bd32711c"
       },
