@@ -8,7 +8,7 @@ from export_shell_documents import ROOT, export_documents
 OUT = ROOT / 'exports' / 'gnu6-docs-content.v1.json'
 
 def make_bundle():
-    semantic = export_documents()
+    semantic = export_documents(include_studio=True)
     entries = []
     for doc in semantic['documents']:
         route = doc['route']
@@ -18,7 +18,10 @@ def make_bundle():
         new['legacy_routes'] = [route, doc['legacy_route']]
         new.pop('legacy_route')
         entries.append(new)
-    assert len(entries) == 18 and len({d['route'] for d in entries}) == 18
+    studio = json.loads((ROOT / 'docs' / 'studio-registry.json').read_text('utf-8'))
+    expected = 18 + 2 * len(studio['documents'])
+    assert len(entries) == expected == 40 and len({d['route'] for d in entries}) == expected
+    assert sum(d['kind'] == 'studio' for d in entries) == 2 * len(studio['documents'])
     return {
         'schema': 'gnu6.docs.content.v1',
         'canonical_origin': 'https://docs.gnu6.live',
