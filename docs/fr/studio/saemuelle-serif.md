@@ -27,6 +27,18 @@ specimens dans `docs/`. Points ouverts : quelques caractères encore bruts sont 
 - `README.md`, `CHANGELOG.md`, `OFL.txt`
 - `docs/`, `etude/`, `essais/`, `fonts/`, `source/`, `outils/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Distribution `.ttf` et `.woff2` sous licence OFL 1.1 ; planches et specimens dans `docs/`. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `CHANGELOG.md`, `OFL.txt`, `etude/` et `essais/`.
+- **Chaîne.** Source dans `source/` ; outils de génération et de planches dans `outils/`.
+- **Limite.** Quelques caractères encore bruts sont assumés ; aucune couverture typographique universelle n’est revendiquée.
+
 ## Voir aussi
 
 - [gnosix.ds — design system portable](gnosix-ds.html)

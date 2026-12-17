@@ -37,6 +37,18 @@ pas un serveur multi-modèle prêt à déployer.
 - `docs/ROADMAP.md`, `docs/ENGINE_PROGRAM.md`, `docs/EVIDENCE_MODEL.md`, `docs/ARCHITECTURE.md`
 - `docs/REPRODUCIBILITY.md`, `docs/RELEASE.md`, `contracts/`, `evidence/runs/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Questions Q-010 à Q-013-C bornées dans le QUESTLOG ; aucune release produit revendiquée. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `QUESTLOG.md`, `docs/START_HERE.md`, `docs/CAPABILITY_MATRIX.md` et `docs/REPRODUCIBILITY.md`.
+- **Gate.** `cargo test` du workspace ; runs d’évidence versionnés sous `evidence/runs/` et `docs/lab/reports/`.
+- **Limite.** Q-013-D est NEXT/PROPOSED ; Q-014 à Q-016 sont proposés non qualifiés. Une gate bornée CLOSED n’est pas une release, et ce n’est pas un serveur multi-modèle prêt à déployer.
+
 ## Voir aussi
 
 - [prologue — vulgarisation des dépôts](prologue.html)

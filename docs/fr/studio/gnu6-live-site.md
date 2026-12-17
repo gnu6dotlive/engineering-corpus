@@ -32,6 +32,18 @@ présentes dans l'edge public, réponse 502 tant que la pile `in-gnu6-live` n'es
 - `docs/MAINTENANCE_GUIDE.md`, `docs/navigation-ledger.json`
 - `contracts/motion/`, `deploy/lab/`, `deploy/production/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Site statique bilingue servi sous `/fr/` et `/en/`, sans base ni session. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `content/registry.yaml`, `docs/PUBLIC_CLAIM_LEDGER.md` et `docs/architecture/`.
+- **Gate.** Aucun runtime applicatif, aucune évaluation dynamique, aucun accès fichier ou shell depuis le site.
+- **Limite.** Le portail public n’est pas déployé ; aucune disponibilité n’est garantie et les historiques de l’application retirée ne sont pas publiés.
+
 ## Voir aussi
 
 - [gnosix — coquille de bureau](gnosix.html)

@@ -33,6 +33,18 @@ export PDF dans `exports/` ; déploiement dans `deployment/` et `DEPLOYMENT.md`.
 - `docs/` (contrats, expériences, diagrammes, preuves)
 - `research/`, `reviews/`, `evidence/`, `exports/`, `deployment/`, `ops/federation/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Parcours porté à 11 chapitres et 4 ateliers ; bundle canonique à 46 documents. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `METHOD.md`, `docs/DOCS-SPLIT-01-ARCHITECTURE.md`, `exports/` et `evidence/`.
+- **Gates.** `just build`, `just check`, `just verify`, `just check-negative`, `just labs`.
+- **Limite.** Édition DRAFT / ADOPTION_PENDING : ni standard adopté ni certification. L’hôte `docs.gnu6.live` est déclaré hors ligne ; le build reste consultable sous `dist/`.
+
 ## Voir aussi
 
 - [gnu6.live — le site public](gnu6-live-site.html)

@@ -37,6 +37,18 @@ ready-to-deploy multi-model server.
 - `docs/ROADMAP.md`, `docs/ENGINE_PROGRAM.md`, `docs/EVIDENCE_MODEL.md`, `docs/ARCHITECTURE.md`
 - `docs/REPRODUCIBILITY.md`, `docs/RELEASE.md`, `contracts/`, `evidence/runs/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | Questions Q-010 to Q-013-C bounded in the QUESTLOG; no product release claimed. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `QUESTLOG.md`, `docs/START_HERE.md`, `docs/CAPABILITY_MATRIX.md` and `docs/REPRODUCIBILITY.md`.
+- **Gate.** Workspace `cargo test`; evidence runs versioned under `evidence/runs/` and `docs/lab/reports/`.
+- **Limit.** Q-013-D is NEXT/PROPOSED; Q-014 to Q-016 are proposed and unqualified. A bounded CLOSED gate is not a release, and this is not a deployable multi-model server.
+
 ## See also
 
 - [prologue — explaining the repositories](prologue.html)

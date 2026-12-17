@@ -65,7 +65,28 @@ Phase 5b bloquée faute de Mac/Windows ; gates des Maps/Notes non clos ; CI héb
 <li><code>docs/PLAN.md</code>, <code>docs/STATUS-LOG.md</code>, <code>docs/adr/</code>, <code>docs/HELP-WANTED.md</code>, <code>docs/RELEASING.md</code></li>
 <li><code>justfile</code>, <code>flake.nix</code>, <code>tools/release/</code>, <code>tools/build/</code>, <code>tools/package/</code></li>
 </ul>
-<h2 id="section-4">Voir aussi</h2>
+<h2 id="section-4">Historique daté</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Date</th>
+<th>Fait public</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-17</td>
+<td>Phases 0 à 4, 5a et 6 passent leurs gates ; Windows et macOS sont packagés depuis Linux.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">Preuves et limites</h2>
+<ul>
+<li><strong>Classe.</strong> SOURCE-QUALIFIED : faits lus dans <code>README.md</code>, <code>docs/PLAN.md</code>, <code>docs/STATUS-LOG.md</code>, <code>docs/adr/</code> et <code>justfile</code>.</li>
+<li><strong>Gates.</strong> <code>just ci-check</code>, <code>just release-check</code> avant packaging, <code>just bench-check</code> pour les budgets.</li>
+<li><strong>Limite.</strong> Budgets dépassés au repos ; Phase 5b bloquée faute de matériel cible ; gates des vues Maps et Notes non clos.</li>
+</ul>
+<h2 id="section-6">Voir aussi</h2>
 <ul>
 <li><a href="calix.html">calix — gestionnaire de paquets Arch</a></li>
 <li><a href="gnosix.html">gnosix — coquille de bureau</a></li>

@@ -137,8 +137,8 @@
         "en": "Studio sheets"
       },
       "description": {
-        "fr": "Fiches publiques des projets du studio : rôle, périmètre, documentation et dépôt public, exportées de la documentation interne puis relues.",
-        "en": "Public project sheets from the studio: role, scope, documentation and public repository, exported from the internal documentation and reviewed."
+        "fr": "Fiches publiques des projets du studio : rôle, périmètre, historique daté, preuves bornées, documentation et dépôt public, exportées de la documentation interne puis relues.",
+        "en": "Public project sheets from the studio: role, scope, dated history, bounded evidence, documentation and public repository, exported from the internal documentation and reviewed."
       },
       "routes": {
         "fr": "/fr/studio/index.html",

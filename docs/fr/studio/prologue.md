@@ -31,6 +31,18 @@ Gates : `npm run check`, `npm run build` ; tests dans `tests/`.
 - `README.md`, `docs/COQUILLE.md`, `package.json`
 - `contenu/`, `edition/`, `exports/`, `receipts/`, `tools/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Instantané éditorial daté, version anglaise sous `en/`, exports PDF sous `exports/`. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `docs/COQUILLE.md`, `contenu/`, `edition/` et `receipts/`.
+- **Gates.** `npm run check` et `npm run build` ; tests sous `tests/`.
+- **Limite.** Ce dossier ne suit pas les projets en continu ; les dépôts publics font foi en cas de divergence.
+
 ## Voir aussi
 
 - [gnosix — coquille de bureau](gnosix.html)

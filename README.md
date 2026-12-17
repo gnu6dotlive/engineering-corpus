@@ -41,7 +41,7 @@ The `docs.gnu6.live` host is offline for now: the built hub is in [`dist/`](dist
 `docs/source-registry.json` is the curated, pinned source manifest.
 `exports/gnu6-docs-content.v1.json` is the canonical content bundle: the 24
 corpus documents plus the 22 bilingual studio sheets, each with its source
-SHA-256 and semantic tree. The shell export
+SHA-256 and semantic tree. Each studio sheet carries a dated history and a bounded evidence section. The shell export
 `exports/gnu6-shell-documents.v1.json` carries 24 corpus documents (11 chapters
 and index, FR and EN).
 The API section references the experimental `gnostral.rs`

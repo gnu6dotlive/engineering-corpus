@@ -63,7 +63,28 @@ an <code>archlinux:latest</code> date (Zig 0.17 breaks <code>build.zig</code>).<
 <li><code>docs/ci.md</code>, <code>docs/calix-architecture.md</code>, <code>docs/legacy-references.md</code>, <code>docs/isolated-builds.md</code>, <code>docs/release-notes.md</code></li>
 <li><code>docs/workstreams/</code>, <code>docs/gpui/</code>, <code>docs/media/</code></li>
 </ul>
-<h2 id="section-4">See also</h2>
+<h2 id="section-4">Dated history</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Date</th>
+<th>Public fact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-17</td>
+<td>GPUI 0.2 frontend and Zig 0.16 backend verified from a clean export before push.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">Evidence and limits</h2>
+<ul>
+<li><strong>Class.</strong> SOURCE-QUALIFIED: facts read in <code>README.md</code>, <code>AGENTS.md</code>, <code>docs/ci.md</code>, <code>docs/calix-architecture.md</code> and <code>docs/isolated-builds.md</code>.</li>
+<li><strong>Gate.</strong> <code>scripts/verify</code> then <code>scripts/ci-replay</code> in a dated image; <code>scripts/install-hooks</code> installs the pre-push hook.</li>
+<li><strong>Limit.</strong> The hosted job is pinned to an image date: Zig 0.17 breaks <code>build.zig</code>. Portability is checked on the baseline x86_64 CPU model, not beyond.</li>
+</ul>
+<h2 id="section-6">See also</h2>
 <ul>
 <li><a href="gnosix.html">gnosix — desktop shell</a></li>
 <li><a href="skwir.html">skwir — file manager</a></li>

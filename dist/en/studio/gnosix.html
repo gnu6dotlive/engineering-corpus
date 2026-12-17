@@ -61,7 +61,32 @@ profile provisioning <code>SOURCE-QUALIFIED</code>; separate <code>gnos-ux-scene
 <li><code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>AUTHORITY.md</code> (product description)</li>
 <li><code>docs/status/STATUS.md</code> (claim boundary), <code>AGENTS.md</code>, <code>NAMING.md</code>, <code>contracts/</code></li>
 </ul>
-<h2 id="section-4">See also</h2>
+<h2 id="section-4">Dated history</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Date</th>
+<th>Public fact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11</td>
+<td>First experimental 26.11 &quot;Ardoise&quot; release.</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Claim boundary maintained in <code>docs/status/STATUS.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">Evidence and limits</h2>
+<ul>
+<li><strong>Class.</strong> SOURCE-QUALIFIED: facts read in <code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>AUTHORITY.md</code> and <code>docs/status/STATUS.md</code>.</li>
+<li><strong>Gate.</strong> <code>cargo xtask ci</code> is hermetic; <code>cargo xtask verify</code> touches the host and stays within an authorised frame.</li>
+<li><strong>Limit.</strong> Experimental release, not a certification. Full release acceptance remains open and screen-reader legibility is not claimed.</li>
+</ul>
+<h2 id="section-6">See also</h2>
 <ul>
 <li><a href="gnosix-ds.html">gnosix.ds — portable design system</a></li>
 <li><a href="gnu6-live-site.html">gnu6.live — the public site</a></li>

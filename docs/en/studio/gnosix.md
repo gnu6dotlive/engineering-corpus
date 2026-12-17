@@ -30,6 +30,19 @@ profile provisioning `SOURCE-QUALIFIED`; separate `gnos-ux-scene` handshake.
 - `README.md`, `ARCHITECTURE.md`, `AUTHORITY.md` (product description)
 - `docs/status/STATUS.md` (claim boundary), `AGENTS.md`, `NAMING.md`, `contracts/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-11 | First experimental 26.11 "Ardoise" release. |
+| 2026-12-17 | Claim boundary maintained in `docs/status/STATUS.md`. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `ARCHITECTURE.md`, `AUTHORITY.md` and `docs/status/STATUS.md`.
+- **Gate.** `cargo xtask ci` is hermetic; `cargo xtask verify` touches the host and stays within an authorised frame.
+- **Limit.** Experimental release, not a certification. Full release acceptance remains open and screen-reader legibility is not claimed.
+
 ## See also
 
 - [gnosix.ds — portable design system](gnosix-ds.html)

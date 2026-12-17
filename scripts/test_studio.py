@@ -44,6 +44,7 @@ def main():
     reg = json.loads(REGISTRY.read_text('utf-8'))
     assert reg['schema'] == 'gnu6.studio.sheets.v1'
     assert reg['status'] == 'draft' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', reg['edition'])
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', reg['updated'])
     docs = reg['documents']
     assert len(docs) == 11 and len({d['slug'] for d in docs}) == 11
     slugs = {d['slug'] for d in docs}
@@ -52,6 +53,9 @@ def main():
         if d['repository']:
             assert d['repository'].startswith('https://github.com/'), d
         assert d['proof'] == 'SOURCE-QUALIFIED'
+        assert d['visibility'] in ('public', 'private')
+        assert isinstance(d.get('primary_sources'), list) and len(d['primary_sources']) >= 2
+        assert all(isinstance(p, str) and p and not p.startswith('/') for p in d['primary_sources'])
     assert json.loads((DIST / 'registry' / 'studio-catalog.json').read_text('utf-8')) == reg
     for locale, other in (('fr', 'en'), ('en', 'fr')):
         for d in docs:
@@ -72,6 +76,10 @@ def main():
             assert f'/{other}/studio/{d["slug"]}.html' in html, html_path
             assert '/registry/studio-catalog.json' in html, html_path
             assert meta['title'] in html, html_path
+            headings = ('Historique daté', 'Preuves et limites') if locale == 'fr' else ('Dated history', 'Evidence and limits')
+            for heading in headings:
+                assert heading in html, html_path
+            assert reg['updated'] in html, html_path
             for tag, key, ref in parsed.refs:
                 if ref.startswith(('https://', 'http://', '//')):
                     assert tag == 'a' and key == 'href' and (ref in repos or ref in SYSTEM_LINKS), f'{html_path}: external ref {ref}'

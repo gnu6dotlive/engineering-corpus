@@ -36,6 +36,18 @@ externes à archiver selon le README.
 - `docs/` (audits, notes de contrat, écarts)
 - `contracts/`, `research/`, `evidence/`, `scripts/`, `tests/`, `tools/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-12-17 | Showcase 2D à champ de distance signée ; preuves de session conservées dans `evidence/`. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `docs/PROGRAM-INTEGRATION-SPINE-20261012.md`, `contracts/` et `evidence/`.
+- **Périmètre de preuve.** Le viewport est reconstruit depuis une frame reçue ; les contours de contrôle restent locaux et masquables.
+- **Limite.** Code propriétaire sans dépôt public. Le mode « Éclairé » est un ombrage 2D dérivé des normales, pas un rendu 3D ; les preuves externes restent à archiver.
+
 ## Voir aussi
 
 - [in.gnu6 — moteur de scènes](in-gnu6-moteur.html)

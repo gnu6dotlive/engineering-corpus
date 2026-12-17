@@ -30,6 +30,19 @@ provisioning du profil personnel par défaut `SOURCE-QUALIFIED` ; handshake `gno
 - `README.md`, `ARCHITECTURE.md`, `AUTHORITY.md` (description produit)
 - `docs/status/STATUS.md` (frontière des claims), `AGENTS.md`, `NAMING.md`, `contracts/`
 
+## Historique daté
+
+| Date | Fait public |
+|---|---|
+| 2026-11 | Première release expérimentale 26.11 « Ardoise ». |
+| 2026-12-17 | Frontière des affirmations maintenue dans `docs/status/STATUS.md`. |
+
+## Preuves et limites
+
+- **Classe.** SOURCE-QUALIFIED : faits lus dans `README.md`, `ARCHITECTURE.md`, `AUTHORITY.md` et `docs/status/STATUS.md`.
+- **Gate.** `cargo xtask ci` est hermétique ; `cargo xtask verify` touche l’hôte et reste dans un cadre autorisé.
+- **Limite.** Release expérimentale, pas une certification. L’acceptation complète reste ouverte et la lisibilité lecteur d’écran n’est pas revendiquée.
+
 ## Voir aussi
 
 - [gnosix.ds — design system portable](gnosix-ds.html)

@@ -34,6 +34,18 @@ archive per the README.
 - `docs/` (audits, contract notes, gaps)
 - `contracts/`, `research/`, `evidence/`, `scripts/`, `tests/`, `tools/`
 
+## Dated history
+
+| Date | Public fact |
+|---|---|
+| 2026-12-17 | Signed-distance-field 2D showcase; session evidence kept under `evidence/`. |
+
+## Evidence and limits
+
+- **Class.** SOURCE-QUALIFIED: facts read in `README.md`, `docs/PROGRAM-INTEGRATION-SPINE-20261012.md`, `contracts/` and `evidence/`.
+- **Evidence scope.** The viewport is rebuilt from a received frame; control outlines remain local and can be hidden.
+- **Limit.** Proprietary code with no public repository. "Lit" mode is 2D shading derived from normals, not 3D rendering; external evidence still needs archiving.
+
 ## See also
 
 - [in.gnu6 — scene engine](in-gnu6-moteur.html)
