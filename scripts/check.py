@@ -14,6 +14,8 @@ from test_no_veil import main as verify_no_veil
 from test_shell_export import main as verify_shell_export
 from test_docs_bundle import main as verify_docs_bundle
 from test_publication_lab import main as verify_publication_lab
+from test_bilingual_lab import main as verify_bilingual_lab
+from test_decision_lab import main as verify_decision_lab
 from test_studio import main as verify_studio
 import sys
 errors, summary = check(Path(__file__).resolve().parents[1])
@@ -32,5 +34,7 @@ verify_no_veil()
 verify_shell_export()
 verify_docs_bundle()
 verify_publication_lab()
+verify_bilingual_lab()
+verify_decision_lab()
 verify_studio()
 print('CORPUS_CHECK_OK', ' '.join(f'{key}={value}' for key,value in summary.items()), 'scope=source_static_and_experiment_provenance')
