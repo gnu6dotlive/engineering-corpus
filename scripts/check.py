@@ -17,6 +17,7 @@ from test_publication_lab import main as verify_publication_lab
 from test_bilingual_lab import main as verify_bilingual_lab
 from test_decision_lab import main as verify_decision_lab
 from test_studio import main as verify_studio
+from test_navigation import main as verify_navigation
 import sys
 errors, summary = check(Path(__file__).resolve().parents[1])
 if errors:
@@ -37,4 +38,5 @@ verify_publication_lab()
 verify_bilingual_lab()
 verify_decision_lab()
 verify_studio()
+verify_navigation()
 print('CORPUS_CHECK_OK', ' '.join(f'{key}={value}' for key,value in summary.items()), 'scope=source_static_and_experiment_provenance')

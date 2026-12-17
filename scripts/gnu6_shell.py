@@ -122,6 +122,8 @@ def system_bar(locale: str, alt_path: str) -> str:
 MASTHEAD = (
     ("hub", "/{l}/hub.html", "Index", "Index"),
     ("corpus", "/{l}/index.html", "Corpus", "Corpus"),
+    ("studio", "/{l}/studio/index.html", "Studio", "Studio"),
+    ("projects", "/{l}/projects.html", "Projets", "Projects"),
     ("experiments", "/{l}/experiments.html", "Expériences", "Experiments"),
     ("challenges", "/{l}/challenges.html", "Défis", "Challenges"),
     ("references", "/{l}/api.html", "API & SDK", "API & SDK"),
@@ -145,20 +147,31 @@ def spine(locale: str, path: str) -> str:
     """Domain-specific GNU6 Spine: real anchors, no JavaScript required for links."""
     hub = f"/{locale}/hub.html"
     en = locale == "en"
-    items = (
+    browse = (
         ("01", hub, "Index documentaire" if not en else "Documentation index"),
-        ("02", f"/{locale}/api.html", "Références API" if not en else "API references"),
-        ("03", f"/{locale}/sdk.html", "Inventaire SDK" if not en else "SDK inventory"),
-        ("04", f"/{locale}/guides.html", "Guides"),
-        ("05", f"/{locale}/index.html", "Corpus méthodologique" if not en else "Methodological corpus"),
-        ("06", f"/{locale}/experiments.html", "Expériences" if not en else "Experiments"),
-        ("07", f"/{locale}/releases.html", "Versions" if not en else "Releases"),
+        ("02", f"/{locale}/index.html", "Corpus méthodologique" if not en else "Methodological corpus"),
+        ("03", f"/{locale}/studio/index.html", "Fiches studio" if not en else "Studio sheets"),
+        ("04", f"/{locale}/projects.html", "Projets" if not en else "Projects"),
+        ("05", f"/{locale}/experiments.html", "Expériences" if not en else "Experiments"),
+        ("06", f"/{locale}/challenges.html", "Défis" if not en else "Challenges"),
     )
-    links = "".join(
-        f'<a href="{href}"' + (' aria-current="page"' if href == path else '')
-        + f'><span aria-hidden="true">{num}</span>{escape(name)}</a>'
-        for num, href, name in items
+    resources = (
+        ("G", f"/{locale}/guides.html", "Guides"),
+        ("A", f"/{locale}/api.html", "Références API" if not en else "API references"),
+        ("S", f"/{locale}/sdk.html", "Inventaire SDK" if not en else "SDK inventory"),
+        ("V", f"/{locale}/releases.html", "Versions" if not en else "Releases"),
+        ("E", f"/{locale}/ecosystem.html", "Écosystème" if not en else "Ecosystem"),
+        ("M", f"/{locale}/templates.html", "Modèles" if not en else "Templates"),
+        ("T", f"/{locale}/topologies.html", "Topologies"),
+        ("R", f"/{locale}/references.html", "Références" if not en else "References"),
+        ("O", f"/{locale}/governance.html", "Gouvernance" if not en else "Governance"),
     )
+    def links(items):
+        return "".join(
+            f'<a href="{href}"' + (' aria-current="page"' if href == path else '')
+            + f'><span aria-hidden="true">{num}</span>{escape(name)}</a>'
+            for num, href, name in items
+        )
     live = f"{GNU6}/" + ("?lang=en" if en else "")
     search = "Rechercher" if not en else "Search"
     atlas = "Explorer" if not en else "Explore"
@@ -171,9 +184,13 @@ def spine(locale: str, path: str) -> str:
             + f'data-g6-open-search>{search} <kbd>/</kbd></button><button type="button" '
             + f'class="g6-spine__control" data-g6-open-atlas>{atlas} ▦</button></div>'
             + '<nav class="g6-spine__group" aria-label="'
-            + ("Parcours documentaires" if not en else "Documentation paths") + '">'
+            + ("Parcourir la documentation" if not en else "Browse documentation") + '">'
             + '<span class="g6-spine__label">' + ("PARCOURIR" if not en else "BROWSE") + '</span>'
-            + links + '</nav></aside>')
+            + links(browse) + '</nav>'
+            + '<nav class="g6-spine__group" aria-label="'
+            + ("Ressources et références" if not en else "Resources and references") + '">'
+            + '<span class="g6-spine__label">' + ("RESSOURCES" if not en else "RESOURCES") + '</span>'
+            + links(resources) + '</nav></aside>')
 
 
 def spine_mobile(locale: str) -> str:
@@ -204,7 +221,7 @@ def index_page(dist: Path, locale: str, path: str, *, title: str, description: s
     alt = path.replace(f"/{locale}/", f"/{'en' if locale == 'fr' else 'fr'}/", 1)
     html = (head(locale, path, alt, title, description, scripts=False, og=og)
             + f'<body class="g6-site g6-site--docs"><a class="g6-skip" href="#content">{t(locale, "Aller au contenu", "Skip to content")}</a>'
-            + system_bar(locale, alt) + spine_mobile(locale)
+            + system_bar(locale, alt) + masthead(locale, section) + spine_mobile(locale)
             + f'<div class="g6-spine-shell">{spine(locale, path)}<div class="g6-spine__main">'
             + f'<main id="content" class="g6-frame g6-page" tabindex="-1">{body}</main></div></div>'
             + footer(locale, edition, footer_note) + "</body></html>")
@@ -227,7 +244,7 @@ def toc(locale: str, prose: str) -> tuple[str, str]:
 
 def reading_page(dist: Path, locale: str, path: str, *, title: str, description: str, section: str, rail: str,
                  prose: str, crumbs: str, meta: str, foot: str, study_ids: list[str], edition: str,
-                 footer_note: str | None = None, og: str = "docs-og.png") -> None:
+                 pager: str = '', footer_note: str | None = None, og: str = "docs-og.png") -> None:
     """Reading layout: rail (#sidebar), measured prose, on-page contents. Scripts: progress, filter, drawer."""
     alt = path.replace(f"/{locale}/", f"/{'en' if locale == 'fr' else 'fr'}/", 1)
     side_toc, inline_toc = toc(locale, prose)
@@ -235,13 +252,13 @@ def reading_page(dist: Path, locale: str, path: str, *, title: str, description:
     html = (head(locale, path, alt, title, description, scripts=True, og=og)
             + f'<body class="g6-site g6-site--docs" data-locale="{locale}" data-study-ids="{escape(json.dumps(study_ids), quote=True)}">'
             + f'<a class="g6-skip" href="#content">{t(locale, "Aller au contenu", "Skip to content")}</a>'
-            + system_bar(locale, alt) + spine_mobile(locale)
+            + system_bar(locale, alt) + masthead(locale, section) + spine_mobile(locale)
             + f'<div class="g6-spine-shell">{spine(locale, path)}<div class="g6-spine__main">'
             + f'<div class="g6-frame g6-doc"><aside id="sidebar" class="g6-doc__nav" aria-label="{menu}">{rail}</aside>'
             + f'<main id="content" class="g6-doc__body" tabindex="-1">'
             + f'<div class="g6-doc__crumbs"><span class="g6-label">{crumbs}</span><span class="g6-doc__meta">{meta}'
             + f'<button id="toggleSidebar" class="g6-action g6-action--quiet g6-doc__menu" type="button" aria-expanded="false" aria-controls="sidebar">{menu}</button></span></div>'
-            + inline_toc + f'<article class="g6-prose">{prose}</article>{foot}</main>'
+            + inline_toc + f'<article class="g6-prose">{prose}</article>{pager}{foot}</main>'
             + (f'<aside class="g6-doc__toc">{side_toc}</aside>' if side_toc else '<div class="g6-doc__toc" aria-hidden="true"></div>')
             + "</div></div></div>" + footer(locale, edition, footer_note) + "</body></html>")
     write(dist, path, html)
