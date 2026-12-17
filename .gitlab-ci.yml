@@ -1,5 +1,8 @@
 stages: [qualify]
 
+variables:
+  GIT_DEPTH: "0"
+
 qualify:
   stage: qualify
   image: python:3.14-slim

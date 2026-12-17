@@ -1,16 +1,61 @@
-# gnu.in.labs — Engineering Corpus
+# gnu.in.labs — Corpus Méthodologique & Hygiène Mental
 
-**Open engineering methodology · Local-first · Evidence-driven · FR/EN**
+**Méthodologie ouverte · Hygiène de la pensée · Local-first · Preuves reproductibles · FR/EN**
 
 > Status: `DRAFT / ADOPTION_PENDING`. This public educational corpus is not a certification of any API or an adopted standard.
 
-Engineering Corpus is a *public, executable study surface* for collaborative software engineering: mandates, authority boundaries, architecture, implementation slices, verification, reproducible evidence, documentation and release discipline.
+**Corpus Méthodologique & Hygiène Mental** is a public, inspectable study project. Its first curriculum covers collaborative software engineering: mandates, authority boundaries, architecture, implementation slices, verification, reproducible evidence, documentation and release discipline. The name defines an editorial direction, **not** a claim that mental-health coursework already exists.
 
 **Read it, challenge it, fork it, improve it.** The examples use fictional components.
 
+## Product direction (not yet implemented)
+
+The corpus is intended to expand beyond engineering methods. Future editions may explore ways to understand, challenge, practice and retain knowledge, with narrative or game-like learning paths where they genuinely improve comprehension. This is an intention, not a promise of XP systems, certifications, medical advice or new published chapters.
+
+**Compatibility:** The GitHub repository remains `engineering-corpus` for now, and existing paths, chapter identifiers and the browser-local study-progress key are intentionally preserved. A future docs portal can place this independently versioned corpus under a dedicated route.
+
+## Documentation hub (DOCS-HUB-01D)
+
+The documentation hub opens in French at `/fr/hub.html`; English is at `/en/hub.html`.
+The `docs.gnu6.live` host is offline for now: the built hub is in [`dist/`](dist/)
+([FR](dist/fr/hub.html), [EN](dist/en/hub.html)), its sources in [`docs/`](docs/). The **Corpus Méthodologique
+& Hygiène Mental** is still independent and its study progression is unchanged.
+
+| Public route | Meaning |
+|---|---|
+| `/` | Redirects to `/fr/hub.html` |
+| `/fr/hub.html`, `/en/hub.html` | FR/EN federation entry point |
+| `/fr/index.html`, `/en/index.html` | Existing corpus study home, unchanged |
+| `/fr/chapters/*`, `/en/chapters/*` | Existing stable chapter URLs |
+| `/fr/sdk.html`, `/en/sdk.html` | Transparent empty SDK inventory; **no distributable SDK qualified** |
+| `/fr/api.html`, `/en/api.html` | One **experimental Rust code contract**, not an HTTP service |
+| `/registry/source-catalog.json` | Versioned, machine-readable public source provenance |
+| `/fr/guides.html`, `/en/guides.html` | Source-pinned draft teaching guide inventory |
+| `/fr/guides/api-verification.html`, `/en/guides/api-verification.html` | RED/GREEN symbol verification using fictional local Python fixtures |
+| `/fr/releases.html`, `/en/releases.html` | Explicitly empty corpus release inventory: **zero verified tags** |
+| `/registry/guide-catalog.json`, `/registry/release-catalog.json` | Machine-readable, versioned guide and release provenance |
+
+`docs/hub.json` is the editorial navigation index and
+`docs/source-registry.json` is the curated, pinned source manifest.
+The API section references the experimental `gnostral.rs`
+`EngineProvider v0` Rust trait at an exact Git commit with source-file
+SHA-256, crate version `0.0.1` and `publish = false`. This is **not a
+production API, public endpoint or published SDK**. Its async/streaming
+transport bindings are not included in the reference model.
+
+No public SDK distribution is qualified. One experimental Rust contract remains
+source-verified, and one draft educational guide exercises the repository's
+fictional local API lab. The guide is **not** a stable SDK or production
+API integration. At the 2026-10-08 verification, engineering-corpus had **no
+release tags**; the release inventory is navigable but empty. Neither state
+makes claims about other Gnosix projects.
+Offline builds consume only the committed manifest — **no external network
+access at build or browser runtime**. Verify public pins explicitly when
+updating a source. The corpus remains **DRAFT / ADOPTION_PENDING**.
+
 ## Explore
 
-- `dist/index.html` — prebuilt static study portal, served through loopback HTTP (generated from `docs/`).
+- `dist/index.html` — static redirect to the FR hub; the corpus remains under `dist/fr/index.html` and `dist/en/index.html`.
 - `docs/fr/` — French corpus, default reading experience.
 - `docs/en/` — English corpus, same chapters and labs.
 - `docs/templates/` — reusable contracts and checklists.
@@ -54,14 +99,14 @@ No database, no SaaS, no external fonts, no analytics, no remote scripts, no use
 
 MIT for the original content and software in this repository (see [LICENSE](LICENSE)). External tools and references retain their respective licenses. Attribution to external projects does not imply endorsement.
 
-**Publication state:** standalone repository scaffold and build artefact, not a live deployment.
+**Publication state:** the `docs.gnu6.live` host is offline; the built hub and the corpus study edition ([FR](dist/fr/index.html), [EN](dist/en/index.html)) are kept in [`dist/`](dist/). The curriculum remains draft; infrastructure operation is not normative adoption.
 
 ## CORPUS-01 study edition
 
 Eight proposed methods (EC-M01–08), three executable fictional labs (EC-L01–03),
 FR/EN governance and source references. All methods remain draft; see the
 [editorial review](reviews/CORPUS-01-editorial.md) and [publication handoff](reviews/CORPUS-01-publication.md).
-Future official publication: **docs.gnu6.live**. No public deployment has occurred.
+The current edition is built into [`dist/`](dist/). The hub indexes SDKs, APIs, Guides and Releases as future areas only until public, versioned sources are qualified.
 
 ### Local checks
 

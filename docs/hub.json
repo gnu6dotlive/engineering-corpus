@@ -1,0 +1,133 @@
+{
+  "edition": "DOCS-HUB-01I-DRAFT",
+  "domains": [
+    {
+      "id": "corpus",
+      "state": "available",
+      "label": {
+        "fr": "Corpus Méthodologique & Hygiène Mental",
+        "en": "Corpus Méthodologique & Hygiène Mental"
+      },
+      "description": {
+        "fr": "Étudier huit chapitres, pratiquer trois ateliers et vérifier les méthodes avec des preuves reproductibles.",
+        "en": "Read eight chapters, practice three labs and examine methods through reproducible evidence."
+      },
+      "routes": {
+        "fr": "/fr/index.html",
+        "en": "/en/index.html"
+      }
+    },
+    {
+      "id": "challenges",
+      "state": "experimental",
+      "label": {
+        "fr": "Appels à réplication et réfutation",
+        "en": "Replication and falsification challenges"
+      },
+      "description": {
+        "fr": "Questions réfutables, critères de contradiction et accès public aux preuves disponibles — soumissions Gitea non encore ouvertes.",
+        "en": "Falsifiable questions, counterevidence criteria and available public evidence — Gitea submissions not yet open."
+      },
+      "routes": {
+        "fr": "/fr/challenges.html",
+        "en": "/en/challenges.html"
+      }
+    },
+    {
+      "id": "experiments",
+      "state": "experimental",
+      "label": {
+        "fr": "Expériences et preuves",
+        "en": "Experiments and evidence"
+      },
+      "description": {
+        "fr": "Études bornées, protocoles préenregistrés, données publiques assainies et décisions de qualification explicites.",
+        "en": "Bounded studies, preregistered protocols, sanitized public data, and explicit qualification decisions."
+      },
+      "routes": {
+        "fr": "/fr/experiments.html",
+        "en": "/en/experiments.html"
+      }
+    },
+    {
+      "id": "projects",
+      "state": "available",
+      "label": {
+        "fr": "Projets et sources",
+        "en": "Projects and sources"
+      },
+      "description": {
+        "fr": "Documentation fédérée des dépôts publics : sources, preuves, QUESTLOG et roadmap liés à un commit exact.",
+        "en": "Federated public repository documentation: sources, evidence, questlog and roadmap pinned to an exact commit."
+      },
+      "routes": {
+        "fr": "/fr/projects.html",
+        "en": "/en/projects.html"
+      }
+    },
+    {
+      "id": "sdk",
+      "state": "inventory",
+      "label": {
+        "fr": "SDK",
+        "en": "SDK"
+      },
+      "description": {
+        "fr": "Inventaire transparent des SDK. Aucun package public qualifié pour distribution dans cette édition.",
+        "en": "Transparent SDK inventory. No public package qualified for distribution in this edition."
+      },
+      "routes": {
+        "fr": "/fr/sdk.html",
+        "en": "/en/sdk.html"
+      }
+    },
+    {
+      "id": "api",
+      "state": "experimental",
+      "label": {
+        "fr": "Références API",
+        "en": "API reference"
+      },
+      "description": {
+        "fr": "Une interface de programmation Rust expérimentale, sourcée et épinglée à un commit. Aucune API HTTP publique annoncée.",
+        "en": "One experimental Rust programming interface, source-verified and pinned to a commit. No public HTTP API announced."
+      },
+      "routes": {
+        "fr": "/fr/api.html",
+        "en": "/en/api.html"
+      }
+    },
+    {
+      "id": "guides",
+      "state": "guide",
+      "label": {
+        "fr": "Guides",
+        "en": "Guides"
+      },
+      "description": {
+        "fr": "Premier guide pédagogique, relié à un atelier et à des sources épinglées. Aucune API de production qualifiée.",
+        "en": "First teaching guide connected to a lab and pinned sources. No production API qualification."
+      },
+      "routes": {
+        "fr": "/fr/guides.html",
+        "en": "/en/guides.html"
+      }
+    },
+    {
+      "id": "releases",
+      "state": "inventory",
+      "label": {
+        "fr": "Versions et changements",
+        "en": "Releases and changes"
+      },
+      "description": {
+        "fr": "Registre des versions vérifiées. Aucun tag publié pour le corpus à la dernière vérification.",
+        "en": "Verified release inventory. No corpus release tags observed at the last verification."
+      },
+      "routes": {
+        "fr": "/fr/releases.html",
+        "en": "/en/releases.html"
+      }
+    }
+  ]
+}
